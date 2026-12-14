@@ -1,0 +1,7 @@
+{"engine":"novadb-in-process","note":"storage"
+,"storage_insert":{"documents":1600,"seconds":1.126,"docs_per_second":1420.9,"len_after":1600,"batches":[{"docs":100,"last_100_ms":10.1},{"docs":200,"last_100_ms":19.2},{"docs":300,"last_100_ms":26.5},{"docs":400,"last_100_ms":34.4},{"docs":500,"last_100_ms":41.9},{"docs":600,"last_100_ms":52.0},{"docs":700,"last_100_ms":69.9},{"docs":800,"last_100_ms":77.3},{"docs":900,"last_100_ms":77.8},{"docs":1000,"last_100_ms":86.1},{"docs":1100,"last_100_ms":90.8},{"docs":1200,"last_100_ms":98.7},{"docs":1300,"last_100_ms":108.8},{"docs":1400,"last_100_ms":110.5},{"docs":1500,"last_100_ms":108.8},{"docs":1600,"last_100_ms":113.2}]}
+,"storage_shutdown_ms":40.6,"storage_dir_bytes_before_shutdown":0
+,"storage_len_after_reopen":1600
+,"indexed_insert":{"documents":1200,"seconds":8.571,"docs_per_second":140.0,"batches":[{"docs":100,"last_100_ms":763.0},{"docs":200,"last_100_ms":724.0},{"docs":300,"last_100_ms":704.7},{"docs":400,"last_100_ms":698.0},{"docs":500,"last_100_ms":998.5},{"docs":600,"last_100_ms":806.6},{"docs":700,"last_100_ms":785.3},{"docs":800,"last_100_ms":694.6},{"docs":900,"last_100_ms":643.0},{"docs":1000,"last_100_ms":585.7},{"docs":1100,"last_100_ms":583.4},{"docs":1200,"last_100_ms":584.5}]}
+,"indexed_query_ms":1.857,"indexed_query_returned":12,"index_dir_bytes":20705
+}

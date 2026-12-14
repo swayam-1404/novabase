@@ -174,10 +174,9 @@ mod tests {
             collection: "students".to_owned(),
             field: vec!["branch".to_owned()],
         }];
-        assert!(
-            recommend_indexes(&report, &existing, AdvisorConfig::default())
-                .unwrap()
-                .is_empty()
+        assert_eq!(
+            recommend_indexes(&report, &existing, AdvisorConfig::default()).unwrap(),
+            []
         );
     }
 

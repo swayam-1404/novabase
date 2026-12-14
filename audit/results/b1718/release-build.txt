@@ -1,0 +1,9 @@
+   Compiling nova-integration-tests v0.1.0 (D:\workspace\novabase\tests)
+   Compiling nova-executor v0.1.0 (D:\workspace\novabase\crates\nova-executor)
+   Compiling nova-wal v0.1.0 (D:\workspace\novabase\crates\nova-wal)
+   Compiling nova-buffer v0.1.0 (D:\workspace\novabase\crates\nova-buffer)
+   Compiling nova-transaction v0.1.0 (D:\workspace\novabase\crates\nova-transaction)
+   Compiling nova-server v0.1.0 (D:\workspace\novabase\crates\nova-server)
+   Compiling nova-client v0.1.0 (D:\workspace\novabase\crates\nova-client)
+   Compiling nova-cli v0.1.0 (D:\workspace\novabase\cli\nova-cli)
+    Finished `release` profile [optimized] target(s) in 6.63s

@@ -8,7 +8,7 @@
 mod catalog;
 
 use std::cmp::Ordering;
-use std::fs::{File, OpenOptions};
+use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
@@ -286,6 +286,10 @@ impl BPlusTree {
 
     /// Writes and synchronizes the complete checksummed snapshot.
     ///
+    /// The new snapshot is written to a sibling temporary file, synchronized,
+    /// and then atomically renamed over the tree. A failure therefore leaves the
+    /// previous valid snapshot intact instead of a truncated file.
+    ///
     /// # Errors
     ///
     /// Returns a typed verification, encoding, or filesystem error.
@@ -295,12 +299,28 @@ impl BPlusTree {
         }
         self.verify()?;
         let bytes = encode_tree(self.max_keys, self.root, &self.nodes)?;
-        let mut file = OpenOptions::new()
-            .write(true)
-            .truncate(true)
-            .open(&self.path)?;
-        file.write_all(&bytes)?;
-        file.sync_all()?;
+        let mut temporary = self.path.clone().into_os_string();
+        temporary.push(".tmp");
+        let temporary = PathBuf::from(temporary);
+        {
+            let mut file = OpenOptions::new()
+                .write(true)
+                .create(true)
+                .truncate(true)
+                .open(&temporary)?;
+            if let Err(error) = file.write_all(&bytes).and_then(|()| file.sync_all()) {
+                let _ = fs::remove_file(&temporary);
+                return Err(error.into());
+            }
+        }
+        if let Err(error) = fs::rename(&temporary, &self.path) {
+            let _ = fs::remove_file(&temporary);
+            return Err(error.into());
+        }
+        #[cfg(unix)]
+        if let Some(directory) = self.path.parent() {
+            File::open(directory)?.sync_all()?;
+        }
         self.dirty = false;
         Ok(())
     }
@@ -845,7 +865,7 @@ mod tests {
                 vec![id(value)]
             );
         }
-        assert!(tree.get(&IndexKey::Int64(101)).is_empty());
+        assert_eq!(tree.get(&IndexKey::Int64(101)), []);
     }
 
     #[test]
@@ -954,5 +974,32 @@ mod tests {
             BPlusTree::open(&file.0),
             Err(NovaError::Corruption(_))
         ));
+    }
+
+    #[test]
+    fn failed_sync_keeps_the_previous_valid_snapshot() {
+        let file = TestFile::new("atomic-sync");
+        let mut tree = BPlusTree::create_with_max_keys(&file.0, 3).unwrap();
+        for value in 0_u8..5 {
+            tree.insert(IndexKey::Int64(i64::from(value)), id(value))
+                .unwrap();
+        }
+        tree.sync().unwrap();
+        let before = fs::read(&file.0).unwrap();
+        // Occupy the temporary snapshot path so the atomic rename cannot run.
+        let mut temporary = file.0.clone().into_os_string();
+        temporary.push(".tmp");
+        let temporary = PathBuf::from(temporary);
+        fs::create_dir(&temporary).unwrap();
+        tree.insert(IndexKey::Int64(99), id(99)).unwrap();
+        assert!(tree.sync().is_err());
+        assert_eq!(fs::read(&file.0).unwrap(), before);
+        fs::remove_dir(&temporary).unwrap();
+        tree.sync().unwrap();
+        drop(tree);
+        assert_eq!(
+            BPlusTree::open(&file.0).unwrap().get(&IndexKey::Int64(99)),
+            vec![id(99)]
+        );
     }
 }

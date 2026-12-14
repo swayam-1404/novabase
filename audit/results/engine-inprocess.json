@@ -1,0 +1,16 @@
+{"engine":"novadb-in-process","note":""
+,"memory_insert_1000":{"documents":1000,"seconds":0.002,"docs_per_second":544633}
+,"memory_insert_10000":{"documents":10000,"seconds":0.017,"docs_per_second":572738}
+,"memory_insert_100000":{"documents":100000,"seconds":0.171,"docs_per_second":583498}
+,"memory_insert_1000000":{"documents":1000000,"seconds":1.127,"docs_per_second":886930}
+,"memory_scan_1000":{"p50_ms":0.678,"min_ms":0.656,"max_ms":0.702,"last_ms":0.682,"returned":10,"expected_total":10,"sample":"Documents([Document { id: NovaId(nova_000001a2731e03ae5eb761"}
+,"memory_scan_10000":{"p50_ms":12.799,"min_ms":12.264,"max_ms":13.473,"last_ms":12.486,"returned":20,"expected_total":100,"sample":"Documents([Document { id: NovaId(nova_000001a2731e03b5012ebf"}
+,"memory_scan_100000":{"p50_ms":129.849,"min_ms":127.514,"max_ms":132.839,"last_ms":124.405,"returned":20,"expected_total":1000,"sample":"Documents([Document { id: NovaId(nova_000001a2731e0421022502"}
+,"memory_scan_1000000":{"p50_ms":1357.028,"min_ms":1318.387,"max_ms":1394.540,"last_ms":1361.296,"returned":20,"expected_total":10000,"sample":"Documents([Document { id: NovaId(nova_000001a2731e086b13f75e"}
+,"parse":{"parses":100000,"seconds":0.193,"parses_per_second":516906,"us_per_parse":1.93}
+,"storage_insert":{"documents":1600,"seconds":0.721,"docs_per_second":2218.2,"len_after":1600,"batches":[{"docs":100,"last_100_ms":8.4},{"docs":200,"last_100_ms":11.5},{"docs":300,"last_100_ms":16.5},{"docs":400,"last_100_ms":21.1},{"docs":500,"last_100_ms":26.1},{"docs":600,"last_100_ms":31.2},{"docs":700,"last_100_ms":37.1},{"docs":800,"last_100_ms":41.9},{"docs":900,"last_100_ms":46.3},{"docs":1000,"last_100_ms":51.2},{"docs":1100,"last_100_ms":57.8},{"docs":1200,"last_100_ms":63.1},{"docs":1300,"last_100_ms":68.8},{"docs":1400,"last_100_ms":75.7},{"docs":1500,"last_100_ms":78.7},{"docs":1600,"last_100_ms":85.9}]}
+,"storage_shutdown_ms":43.4,"storage_dir_bytes_before_shutdown":0
+,"storage_len_after_reopen":1600
+,"indexed_insert":{"documents":1200,"seconds":9.379,"docs_per_second":127.9,"batches":[{"docs":100,"last_100_ms":766.8},{"docs":200,"last_100_ms":823.6},{"docs":300,"last_100_ms":708.4},{"docs":400,"last_100_ms":711.6},{"docs":500,"last_100_ms":703.6},{"docs":600,"last_100_ms":704.2},{"docs":700,"last_100_ms":695.0},{"docs":800,"last_100_ms":688.2},{"docs":900,"last_100_ms":706.3},{"docs":1000,"last_100_ms":713.9},{"docs":1100,"last_100_ms":700.9},{"docs":1200,"last_100_ms":1457.0}]}
+,"indexed_query_ms":2.296,"indexed_query_returned":12,"index_dir_bytes":20705
+}

@@ -114,6 +114,6 @@ mod tests {
         });
         assert_eq!(sink.snapshot().unwrap().len(), 1);
         sink.clear().unwrap();
-        assert!(sink.snapshot().unwrap().is_empty());
+        assert_eq!(sink.snapshot().unwrap(), []);
     }
 }

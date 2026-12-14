@@ -87,10 +87,63 @@ pub(crate) fn read_path(document: &Document, path: &Path) -> RuntimeValue {
     if path.segments.as_slice() == ["_id"] {
         return RuntimeValue::NovaId(document.id());
     }
-    let parts: Vec<&str> = path.segments.iter().map(String::as_str).collect();
-    document
-        .lookup_parts(&parts)
-        .map_or(RuntimeValue::Missing, RuntimeValue::from)
+    path_value(document, path).map_or(RuntimeValue::Missing, RuntimeValue::from)
+}
+
+fn path_value<'a>(mut document: &'a Document, path: &Path) -> Option<&'a NovaValue> {
+    let (key, parents) = path.segments.split_last()?;
+    for parent in parents {
+        let NovaValue::Document(nested) = document.get(parent)? else {
+            return None;
+        };
+        document = nested;
+    }
+    document.get(key)
+}
+
+fn literal_eq(value: Option<&NovaValue>, literal: &Literal) -> bool {
+    match (value, literal) {
+        (Some(NovaValue::Null), Literal::Null) => true,
+        (Some(NovaValue::String(a)), Literal::String(b)) => a == b,
+        (Some(NovaValue::Int64(a)), Literal::Integer(b)) => a == b,
+        (Some(NovaValue::Float64(a)), Literal::Float(b)) => a == b,
+        (Some(NovaValue::Boolean(a)), Literal::Boolean(b)) => a == b,
+        _ => false,
+    }
+}
+
+fn fast_compare(
+    path: &Path,
+    literal: &Literal,
+    op: BinaryOperator,
+    reverse: bool,
+    document: &Document,
+) -> Option<bool> {
+    let equality = matches!(op, BinaryOperator::Equal | BinaryOperator::NotEqual);
+    if path.segments == ["_id"] {
+        return equality.then(|| {
+            let same=matches!(literal,Literal::String(s) if s.parse::<NovaId>().is_ok_and(|id|id==document.id()));
+            same == (op==BinaryOperator::Equal)
+        });
+    }
+    let value = path_value(document, path);
+    if equality {
+        return Some(literal_eq(value, literal) == (op == BinaryOperator::Equal));
+    }
+    let order = match (value, literal) {
+        (Some(NovaValue::Int64(a)), Literal::Integer(b)) => a.cmp(b),
+        (Some(NovaValue::Float64(a)), Literal::Float(b)) => a.total_cmp(b),
+        (Some(NovaValue::String(a)), Literal::String(b)) => a.cmp(b),
+        _ => return None,
+    };
+    let order = if reverse { order.reverse() } else { order };
+    Some(match op {
+        BinaryOperator::Less => order.is_lt(),
+        BinaryOperator::LessEqual => order.is_le(),
+        BinaryOperator::Greater => order.is_gt(),
+        BinaryOperator::GreaterEqual => order.is_ge(),
+        _ => return None,
+    })
 }
 
 pub(crate) fn compare_for_sort(left: &RuntimeValue, right: &RuntimeValue) -> Result<Ordering> {
@@ -153,6 +206,18 @@ fn evaluate_binary(
     right_expression: &Expression,
     document: &Document,
 ) -> Result<RuntimeValue> {
+    let fast = match (&left_expression.kind, &right_expression.kind) {
+        (ExpressionKind::Path(path), ExpressionKind::Literal(value)) => {
+            fast_compare(path, value, operator, false, document)
+        }
+        (ExpressionKind::Literal(value), ExpressionKind::Path(path)) => {
+            fast_compare(path, value, operator, true, document)
+        }
+        _ => None,
+    };
+    if let Some(result) = fast {
+        return Ok(RuntimeValue::Boolean(result));
+    }
     let left = evaluate(left_expression, document)?;
     if operator == BinaryOperator::And {
         let RuntimeValue::Boolean(left) = left else {
@@ -181,8 +246,18 @@ fn evaluate_binary(
 
     let right = evaluate(right_expression, document)?;
     match operator {
-        BinaryOperator::Equal => Ok(RuntimeValue::Boolean(left == right)),
-        BinaryOperator::NotEqual => Ok(RuntimeValue::Boolean(left != right)),
+        BinaryOperator::Equal => Ok(RuntimeValue::Boolean(equality(
+            &left,
+            &right,
+            left_expression,
+            right_expression,
+        ))),
+        BinaryOperator::NotEqual => Ok(RuntimeValue::Boolean(!equality(
+            &left,
+            &right,
+            left_expression,
+            right_expression,
+        ))),
         BinaryOperator::Less => ordered(&left, &right, Ordering::is_lt),
         BinaryOperator::LessEqual => ordered(&left, &right, Ordering::is_le),
         BinaryOperator::Greater => ordered(&left, &right, Ordering::is_gt),
@@ -204,9 +279,23 @@ fn boolean_operand(value: &RuntimeValue, label: &str) -> Result<RuntimeValue> {
     }
 }
 
+fn equality(left: &RuntimeValue, right: &RuntimeValue, lhs: &Expression, rhs: &Expression) -> bool {
+    let is_id = |e: &Expression| matches!(&e.kind,ExpressionKind::Path(path) if path.segments.as_slice()==["_id"]);
+    match (left, right) {
+        (RuntimeValue::NovaId(id), RuntimeValue::String(text)) if is_id(lhs) => {
+            text.parse::<NovaId>().is_ok_and(|other| other == *id)
+        }
+        (RuntimeValue::String(text), RuntimeValue::NovaId(id)) if is_id(rhs) => {
+            text.parse::<NovaId>().is_ok_and(|other| other == *id)
+        }
+        _ => left == right,
+    }
+}
+
 fn contains(left: RuntimeValue, right: &RuntimeValue) -> Result<RuntimeValue> {
     match left {
         RuntimeValue::Array(values) => Ok(RuntimeValue::Boolean(values.contains(right))),
+        RuntimeValue::Missing | RuntimeValue::Null => Ok(RuntimeValue::Boolean(false)),
         value => Err(invalid(format!(
             "left operand of `contains` must be an array, got {}",
             type_name(&value)

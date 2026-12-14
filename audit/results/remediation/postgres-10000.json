@@ -1,0 +1,94 @@
+{
+  "engine": "postgres",
+  "size": 10000,
+  "mode": "fast",
+  "notes": [],
+  "expected": {
+    "score42": 100,
+    "age_range": 1834,
+    "active": 3334
+  },
+  "version": null,
+  "load": {
+    "seconds": 0.24
+  },
+  "index_build": {
+    "seconds": 0.033
+  },
+  "correctness": {
+    "rows": 10000,
+    "score42": 100,
+    "age_range": 1834,
+    "active": 3334
+  },
+  "disk_bytes": 9852607,
+  "point": {
+    "count": 300,
+    "p50_ms": 0.116,
+    "p95_ms": 0.173,
+    "p99_ms": 0.232,
+    "mean_ms": 0.125,
+    "errors": 0
+  },
+  "index_equality": {
+    "count": 300,
+    "p50_ms": 0.157,
+    "p95_ms": 0.251,
+    "p99_ms": 0.342,
+    "mean_ms": 0.163,
+    "errors": 0
+  },
+  "index_range": {
+    "count": 300,
+    "p50_ms": 0.114,
+    "p95_ms": 0.21,
+    "p99_ms": 0.291,
+    "mean_ms": 0.135,
+    "errors": 0
+  },
+  "scan": {
+    "count": 20,
+    "p50_ms": 0.911,
+    "p95_ms": 1.306,
+    "p99_ms": 1.527,
+    "mean_ms": 0.942,
+    "errors": 0
+  },
+  "update": {
+    "count": 150,
+    "p50_ms": 0.138,
+    "p95_ms": 0.276,
+    "p99_ms": 0.556,
+    "mean_ms": 0.195,
+    "errors": 0
+  },
+  "delete": {
+    "count": 150,
+    "p50_ms": 0.119,
+    "p95_ms": 0.181,
+    "p99_ms": 0.261,
+    "mean_ms": 0.126,
+    "errors": 0
+  },
+  "concurrency": [
+    {
+      "threads": 1,
+      "qps": 7387.5,
+      "errors": 0
+    },
+    {
+      "threads": 4,
+      "qps": 13201.9,
+      "errors": 0
+    },
+    {
+      "threads": 8,
+      "qps": 10919.0,
+      "errors": 0
+    }
+  ],
+  "status": "ok",
+  "wall_seconds": 6.901,
+  "rss_mb": 25.8,
+  "cpu_seconds": 0.16
+}

@@ -1,0 +1,2 @@
+    Checking novadb-audit-harness v0.1.0 (D:\workspace\novabase\audit\harness)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.63s

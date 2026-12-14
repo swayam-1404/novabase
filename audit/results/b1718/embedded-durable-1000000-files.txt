@@ -1,0 +1,6 @@
+
+Name                         Length
+----                         ------
+database.checkpoint.pages 151162880
+database.lock                     0
+database.wal                     16

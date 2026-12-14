@@ -27,6 +27,8 @@ pub enum ErrorCode {
     Internal = 5,
     Authentication = 6,
     Authorization = 7,
+    /// A mutation may need recovery or reconciliation.
+    CommitUnknown = 8,
 }
 
 /// One server response, correlated by request id.
@@ -131,6 +133,7 @@ pub fn read_response(reader: &mut impl Read, maximum: usize) -> Result<Response>
             5 => ErrorCode::Internal,
             6 => ErrorCode::Authentication,
             7 => ErrorCode::Authorization,
+            8 => ErrorCode::CommitUnknown,
             other => return corruption(&format!("unknown response status {other}")),
         };
         Err((code, text))
@@ -155,7 +158,7 @@ fn encode_frame(magic: [u8; 4], status: u8, request_id: u64, payload: &[u8]) -> 
     );
     bytes.extend_from_slice(&0_u32.to_be_bytes());
     bytes.extend_from_slice(payload);
-    let checksum = crc32(&bytes);
+    let checksum = crc32fast::hash(&bytes);
     bytes[CHECKSUM_OFFSET..CHECKSUM_OFFSET + 4].copy_from_slice(&checksum.to_be_bytes());
     Ok(bytes)
 }
@@ -192,27 +195,14 @@ fn read_frame(
     let stored = u32::from_be_bytes(header[20..24].try_into().map_err(fixed_error)?);
     let mut payload = vec![0_u8; length];
     reader.read_exact(&mut payload)?;
-    let mut encoded = header.to_vec();
-    encoded.extend_from_slice(&payload);
-    if stored != crc32(&encoded) {
+    header[CHECKSUM_OFFSET..CHECKSUM_OFFSET + 4].fill(0);
+    let mut checksum = crc32fast::Hasher::new();
+    checksum.update(&header);
+    checksum.update(&payload);
+    if stored != checksum.finalize() {
         return corruption("protocol checksum mismatch");
     }
     Ok((header[6], request_id, payload))
-}
-
-fn crc32(bytes: &[u8]) -> u32 {
-    let mut crc = u32::MAX;
-    for (index, byte) in bytes.iter().copied().enumerate() {
-        crc ^= u32::from(if (CHECKSUM_OFFSET..CHECKSUM_OFFSET + 4).contains(&index) {
-            0
-        } else {
-            byte
-        });
-        for _ in 0..8 {
-            crc = (crc >> 1) ^ (0xedb8_8320 & 0_u32.wrapping_sub(crc & 1));
-        }
-    }
-    !crc
 }
 
 fn corruption<T>(message: &str) -> Result<T> {

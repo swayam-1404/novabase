@@ -1,0 +1,6 @@
+documents,legacy_single_insert_ms,wal_single_insert_ms,batched_insert_docs_per_sec,batch_size,checkpoint_seconds,reopen_seconds,indexed_point_p50_ms
+100,34.1,2.9,,,,,
+1000,579.8,2.1,,,,,
+10000,41535.1,3.9,72828,256,0.041,0.069,0.00170
+100000,,,67398,256,0.504,0.565,0.00180
+1000000,,,68496,256,3.451,3.611,0.00110

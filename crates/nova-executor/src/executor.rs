@@ -7,7 +7,7 @@ use nova_core::error::{NovaError, Result};
 use nova_core::nova_id::NovaId;
 use nova_core::nova_value::NovaValue;
 use nova_intelligence::{TelemetryAccess, TelemetryEvent, TelemetrySink};
-use nova_planner::{plan, AccessPath, QueryPlan};
+use nova_planner::{plan_with_costs, AccessPath, QueryPlan};
 use nova_query::{
     Assignment, BinaryOperator, Command, Expression, ExpressionKind, Literal, Path, Query,
     SortDirection, SortKey, Stage,
@@ -75,9 +75,23 @@ fn execute_internal(
     sink: Option<&dyn TelemetrySink>,
 ) -> Result<ExecutionResult> {
     let started = Instant::now();
-    let physical_plan = plan(query, &backend.index_definitions());
+    let indexes = match query.command {
+        Command::Get { .. } | Command::Update { .. } | Command::Delete { .. } => {
+            backend.index_definitions()
+        }
+        _ => Vec::new(),
+    };
+    let size = command_collection(&query.command).and_then(|name| backend.collection_size(name));
+    let (physical_plan, filter_is_total) =
+        plan_with_costs(query, &indexes, size, |access| backend.estimate(access));
     let mut examined = 0;
-    let result = execute_planned(query, backend, &physical_plan, &mut examined);
+    let result = execute_planned(
+        query,
+        backend,
+        &physical_plan,
+        filter_is_total,
+        &mut examined,
+    );
     if let Some(sink) = sink {
         sink.record(build_event(
             query,
@@ -94,6 +108,7 @@ fn execute_planned(
     query: &Query,
     backend: &mut impl ExecutionBackend,
     physical_plan: &QueryPlan,
+    filter_is_total: bool,
     examined: &mut usize,
 ) -> Result<ExecutionResult> {
     if query.explain {
@@ -102,9 +117,13 @@ fn execute_planned(
     match &query.command {
         Command::Get { collection } => {
             validate_stages(&query.stages, CommandKind::Get)?;
-            let documents = run_pipeline(
-                access_documents(backend, physical_plan, collection, examined)?,
+            let documents = select_documents(
+                backend,
+                collection,
                 &query.stages,
+                physical_plan,
+                filter_is_total,
+                examined,
             )?;
             Ok(ExecutionResult::Documents(documents))
         }
@@ -129,26 +148,30 @@ fn execute_planned(
         }
         Command::Update { collection } => {
             validate_stages(&query.stages, CommandKind::Update)?;
-            let documents = run_pipeline(
-                access_documents(backend, physical_plan, collection, examined)?,
+            let documents = select_documents(
+                backend,
+                collection,
                 &query.stages,
+                physical_plan,
+                filter_is_total,
+                examined,
             )?;
             let count = documents.len();
-            for document in documents {
-                backend.replace(collection, document)?;
-            }
+            backend.replace_many(collection, documents)?;
             Ok(ExecutionResult::Updated(count))
         }
         Command::Delete { collection } => {
             validate_stages(&query.stages, CommandKind::Delete)?;
-            let documents = run_pipeline(
-                access_documents(backend, physical_plan, collection, examined)?,
+            let documents = select_documents(
+                backend,
+                collection,
                 &query.stages,
+                physical_plan,
+                filter_is_total,
+                examined,
             )?;
             let count = documents.len();
-            for document in documents {
-                backend.delete(collection, document.id())?;
-            }
+            backend.delete_many(collection, documents.iter().map(Document::id).collect())?;
             Ok(ExecutionResult::Deleted(count))
         }
         Command::CreateCollection { name } => {
@@ -179,23 +202,6 @@ fn execute_planned(
     }
 }
 
-fn access_documents(
-    backend: &mut impl ExecutionBackend,
-    physical_plan: &QueryPlan,
-    collection: &str,
-    examined: &mut usize,
-) -> Result<Vec<Document>> {
-    let documents = match &physical_plan.access {
-        AccessPath::IndexScan { index, key, .. } => backend.scan_index(collection, index, key),
-        AccessPath::CollectionScan { .. } => backend.scan(collection),
-        AccessPath::Command => Err(NovaError::Internal(
-            "data command received command-only plan".to_owned(),
-        )),
-    }?;
-    *examined = documents.len();
-    Ok(documents)
-}
-
 fn build_event(
     query: &Query,
     physical_plan: &QueryPlan,
@@ -207,7 +213,12 @@ fn build_event(
     let access = match &physical_plan.access {
         AccessPath::Command => TelemetryAccess::Command,
         AccessPath::CollectionScan { .. } => TelemetryAccess::CollectionScan,
-        AccessPath::IndexScan { index, .. } => TelemetryAccess::IndexScan {
+        AccessPath::PrimaryKey { .. } => TelemetryAccess::IndexScan {
+            index: "_id".into(),
+        },
+        AccessPath::IndexScan { index, .. }
+        | AccessPath::IndexRange { index, .. }
+        | AccessPath::IndexInterval { index, .. } => TelemetryAccess::IndexScan {
             index: index.clone(),
         },
     };
@@ -376,12 +387,78 @@ fn validate_stages(stages: &[Stage], command: CommandKind) -> Result<()> {
     Ok(())
 }
 
-fn run_pipeline(mut documents: Vec<Document>, stages: &[Stage]) -> Result<Vec<Document>> {
+fn select_documents(
+    backend: &mut impl ExecutionBackend,
+    collection: &str,
+    stages: &[Stage],
+    plan: &QueryPlan,
+    filter_is_total: bool,
+    examined: &mut usize,
+) -> Result<Vec<Document>> {
+    let (filter, stages) = match stages {
+        [Stage::Filter(predicate), remaining @ ..] => (Some(predicate), remaining),
+        _ => (None, stages),
+    };
+    let mut skip = 0u64;
+    let mut take = u64::MAX;
+    let mut rest = stages;
+    while let Some((first, remaining)) = rest.split_first() {
+        match first {
+            Stage::Skip(n) => {
+                let actual = take.min(*n);
+                skip = skip.saturating_add(actual);
+                take = take.saturating_sub(actual);
+            }
+            Stage::Limit(n) => take = take.min(*n),
+            _ => break,
+        }
+        rest = remaining;
+    }
+    let mut documents = Vec::new();
+    let limit = backend.materialized_limit();
+    let mut retain = |doc: &Document| {
+        // A leading filter may error even after enough matching rows for limit.
+        // Continue evaluating that filter, while cloning only retained documents.
+        if take == 0 && (filter.is_none() || filter_is_total) {
+            return Ok(false);
+        }
+        *examined += 1;
+        if let Some(predicate) = filter {
+            if !evaluate_predicate(predicate, doc)? {
+                return Ok(true);
+            }
+        }
+        if skip > 0 {
+            skip -= 1;
+        } else if take > 0 {
+            if documents.len() == limit {
+                return Err(invalid(
+                    "query exceeds document budget; add a narrower filter or limit",
+                ));
+            }
+            documents.push(doc.clone());
+            take -= 1;
+        }
+        Ok(true)
+    };
+    if !backend.visit_access(&plan.access, &mut retain)? {
+        backend.visit(collection, &mut retain)?;
+    }
+    run_pipeline(backend, documents, rest)
+}
+
+fn run_pipeline(
+    backend: &impl ExecutionBackend,
+    mut documents: Vec<Document>,
+    stages: &[Stage],
+) -> Result<Vec<Document>> {
     for stage in stages {
+        backend.check_work()?;
         match stage {
             Stage::Filter(predicate) => {
-                let mut filtered = Vec::with_capacity(documents.len());
+                let mut filtered = Vec::new();
                 for document in documents {
+                    backend.check_work()?;
                     if evaluate_predicate(predicate, &document)? {
                         filtered.push(document);
                     }
@@ -391,7 +468,10 @@ fn run_pipeline(mut documents: Vec<Document>, stages: &[Stage]) -> Result<Vec<Do
             Stage::Project(paths) => {
                 documents = documents
                     .iter()
-                    .map(|document| project(document, paths))
+                    .map(|document| {
+                        backend.check_work()?;
+                        project(document, paths)
+                    })
                     .collect::<Result<Vec<_>>>()?;
             }
             Stage::Sort(keys) => sort_documents(&mut documents, keys)?,
@@ -405,11 +485,13 @@ fn run_pipeline(mut documents: Vec<Document>, stages: &[Stage]) -> Result<Vec<Do
             }
             Stage::Set(assignments) => {
                 for document in &mut documents {
+                    backend.check_work()?;
                     apply_assignments(document, assignments)?;
                 }
             }
         }
     }
+    backend.check_work()?;
     Ok(documents)
 }
 
@@ -710,11 +792,20 @@ mod tests {
             unreachable!()
         };
         assert_eq!(ids.len(), 4);
-        let query = format!("students.get {{ _id == \"{}\" }}", id(1));
-        assert_eq!(
-            execute_source(&query, &mut backend).unwrap(),
-            ExecutionResult::Documents(Vec::new())
-        );
+        for literal in [id(1).to_hex(), id(1).to_string()] {
+            let query = format!("students.get {{ _id == \"{literal}\" }}");
+            let ExecutionResult::Documents(rows) = execute_source(&query, &mut backend).unwrap()
+            else {
+                panic!("get")
+            };
+            assert_eq!(rows.iter().map(Document::id).collect::<Vec<_>>(), [id(1)]);
+        }
+        let result = execute_source(
+            "students.get { missing contains \"Rust\" or null contains \"Rust\" }",
+            &mut backend,
+        )
+        .unwrap();
+        assert_eq!(result, ExecutionResult::Documents(Vec::new()));
     }
 
     #[test]
@@ -789,11 +880,13 @@ mod tests {
             .unwrap(),
             ExecutionResult::Updated(1)
         );
-        assert!(backend
-            .indexes()
-            .lookup("by_score", &IndexKey::Int64(91))
-            .unwrap()
-            .is_empty());
+        assert_eq!(
+            backend
+                .indexes()
+                .lookup("by_score", &IndexKey::Int64(91))
+                .unwrap(),
+            []
+        );
         assert_eq!(
             backend
                 .indexes()
@@ -802,11 +895,13 @@ mod tests {
             vec![id(1)]
         );
         execute_source("students.delete { name == \"Ada\" }", &mut backend).unwrap();
-        assert!(backend
-            .indexes()
-            .lookup("by_score", &IndexKey::Int64(99))
-            .unwrap()
-            .is_empty());
+        assert_eq!(
+            backend
+                .indexes()
+                .lookup("by_score", &IndexKey::Int64(99))
+                .unwrap(),
+            []
+        );
         assert_eq!(
             execute_source("drop index by_score", &mut backend).unwrap(),
             ExecutionResult::IndexDropped("by_score".to_owned())
@@ -858,9 +953,9 @@ mod tests {
         assert_eq!(events[0].predicate_paths, ["score"]);
         assert_eq!(events[0].index_candidate_paths, ["score"]);
         assert_eq!(events[0].access, TelemetryAccess::CollectionScan);
-        assert_eq!((events[0].examined, events[0].returned), (4, 1));
+        assert_eq!((events[0].examined, events[0].returned), (1, 1));
         assert!(events[0].succeeded);
-        assert!(events[1].index_candidate_paths.is_empty());
+        assert_eq!(events[1].index_candidate_paths, Vec::<String>::new());
         assert!(!events[2].succeeded);
     }
 }

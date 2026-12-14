@@ -80,3 +80,57 @@ fn workload_recommendation_application_and_evaluation_are_end_to_end() {
     assert_eq!(evaluation.observed_average_examined, 1);
     assert_eq!(evaluation.examined_reduction_basis_points, 9_000);
 }
+
+#[test]
+fn page_database_reopens_indexes_and_discards_a_failed_write() {
+    use nova_executor::{ExecutionResult, PersistentDatabase};
+
+    let directory = TestDirectory::new();
+    {
+        let mut database = PersistentDatabase::open(&directory.0).unwrap();
+        let mut run = |source| database.execute(&parse(source).unwrap());
+        run("create collection books").unwrap();
+        run("create collection empty").unwrap();
+        run("books.insert { title: \"Nova\", score: 1 }").unwrap();
+        run("create index by_score on books (score)").unwrap();
+
+        let oversized = format!(
+            "books.update {{ score == 1 }} | set title = \"{}\"",
+            "a".repeat(20_000)
+        );
+        assert!(run(&oversized).is_err());
+        assert!(matches!(
+            run("books.get { score == 1 }").unwrap(),
+            ExecutionResult::Documents(documents) if documents.len() == 1
+                && documents[0].get("title") == Some(&"Nova".into())
+        ));
+        assert!(PersistentDatabase::open(&directory.0).is_err());
+    }
+    {
+        let mut reopened = PersistentDatabase::open(&directory.0).unwrap();
+        let mut run = |source| reopened.execute(&parse(source).unwrap());
+        // A single-row collection is cheaper to scan. The missing-key lookup
+        // still selects the recovered index and verifies that its catalog survived.
+        assert!(matches!(
+            run("explain books.get { score == 2 }").unwrap(),
+            ExecutionResult::Explained(plan) if plan.contains("IndexScan")
+        ));
+        assert!(matches!(
+            run("empty.get {}").unwrap(),
+            ExecutionResult::Documents(documents) if documents.is_empty()
+        ));
+        assert!(matches!(
+            run("books.get { score == 1 }").unwrap(),
+            ExecutionResult::Documents(documents) if documents.len() == 1
+        ));
+        assert_eq!(
+            run("books.delete { score == 1 }").unwrap(),
+            ExecutionResult::Deleted(1)
+        );
+    }
+    let mut reopened = PersistentDatabase::open(&directory.0).unwrap();
+    assert!(matches!(
+        reopened.execute(&parse("books.get {}").unwrap()).unwrap(),
+        ExecutionResult::Documents(documents) if documents.is_empty()
+    ));
+}

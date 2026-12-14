@@ -67,14 +67,43 @@ impl PageManager {
     pub fn allocate(&mut self) -> Result<PageId> {
         let id = PageId::new(self.page_count);
         let page = Page::new(id);
-        let bytes = page.to_bytes()?;
-        self.file.seek(SeekFrom::End(0))?;
-        self.file.write_all(&bytes)?;
-        self.page_count = self
+        self.append(&page)?;
+        Ok(id)
+    }
+
+    /// Appends a populated page at the end without first writing an empty page.
+    ///
+    /// The bytes reach the operating-system file cache but are not durable until
+    /// [`PageManager::sync`] or [`PageManager::append_durable`] runs.
+    ///
+    /// # Errors
+    /// Returns an invalid argument for a non-sequential ID or an encoding or I/O error.
+    pub fn append(&mut self, page: &Page) -> Result<()> {
+        if page.id().get() != self.page_count {
+            return Err(NovaError::InvalidArgument(
+                "page must have the next sequential id".into(),
+            ));
+        }
+        let count = self
             .page_count
             .checked_add(1)
-            .ok_or_else(|| NovaError::Storage("page count overflow".to_owned()))?;
-        Ok(id)
+            .ok_or_else(|| NovaError::Storage("page count overflow".into()))?;
+        let bytes = page.to_bytes()?;
+        self.file.seek(SeekFrom::Start(page_offset(page.id())?))?;
+        self.file.write_all(&bytes)?;
+        self.page_count = count;
+        Ok(())
+    }
+
+    /// Appends a page and synchronizes the file before returning.
+    ///
+    /// # Errors
+    ///
+    /// Returns the same errors as [`PageManager::append`] or a synchronization
+    /// error if the page cannot be made durable.
+    pub fn append_durable(&mut self, page: &Page) -> Result<()> {
+        self.append(page)?;
+        self.sync()
     }
 
     /// Reads and fully validates one allocated page.
@@ -101,6 +130,9 @@ impl PageManager {
 
     /// Writes a page back to its already allocated location.
     ///
+    /// The bytes reach the operating-system file cache but are not durable until
+    /// [`PageManager::sync`] or [`PageManager::write_durable`] runs.
+    ///
     /// # Errors
     ///
     /// Returns [`NovaError::NotFound`] when the page id has not been allocated,
@@ -111,6 +143,17 @@ impl PageManager {
         self.file.seek(SeekFrom::Start(page_offset(page.id())?))?;
         self.file.write_all(&bytes)?;
         Ok(())
+    }
+
+    /// Writes a page and synchronizes the file before returning.
+    ///
+    /// # Errors
+    ///
+    /// Returns the same errors as [`PageManager::write`] or a synchronization
+    /// error if the page cannot be made durable.
+    pub fn write_durable(&mut self, page: &Page) -> Result<()> {
+        self.write(page)?;
+        self.sync()
     }
 
     /// Flushes file contents and metadata to the storage device.
@@ -226,5 +269,28 @@ mod tests {
             manager.read(PageId::new(0)),
             Err(NovaError::Corruption(_))
         ));
+    }
+
+    #[test]
+    fn durable_append_and_write_need_no_explicit_sync() {
+        let test_file = TestFile::new("durable");
+        {
+            let mut manager = PageManager::open(&test_file.0).unwrap();
+            let mut page = Page::new(PageId::new(0));
+            page.insert(b"durable").unwrap();
+            manager.append_durable(&page).unwrap();
+            let mut updated = manager.read(PageId::new(0)).unwrap();
+            updated.insert(b"second").unwrap();
+            manager.write_durable(&updated).unwrap();
+        }
+        let mut reopened = PageManager::open(&test_file.0).unwrap();
+        assert_eq!(
+            reopened.read(PageId::new(0)).unwrap().get(SlotId::new(0)),
+            Some(b"durable".as_slice())
+        );
+        assert_eq!(
+            reopened.read(PageId::new(0)).unwrap().get(SlotId::new(1)),
+            Some(b"second".as_slice())
+        );
     }
 }

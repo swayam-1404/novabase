@@ -1,0 +1,243 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-auth/206c67538c1cc777\out\nova_auth-206c67538c1cc777.exe)
+tests::credentials_sessions_and_revocation_are_enforced: test
+tests::roles_password_changes_and_disable_revoke_sessions: test
+tests::validation_duplicates_and_token_redaction_are_explicit: test
+
+3 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-buffer/e225ca0ac04d0152\out\nova_buffer-e225ca0ac04d0152.exe)
+tests::hits_misses_and_invalid_operations_are_explicit: test
+tests::lru_eviction_writes_dirty_pages_and_bounds_memory: test
+tests::pinned_frames_block_eviction_until_released: test
+
+3 tests, 0 benchmarks
+     Running unittests src\main.rs (<temp>\nova-b1718\debug\build\nova-cli/09fe877a7accb73e\out\nova-09fe877a7accb73e.exe)
+tests::parses_commands_and_options: test
+tests::rejects_unknown_and_incomplete_arguments: test
+
+2 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-client/76ce694f21d1cb0b\out\nova_client-76ce694f21d1cb0b.exe)
+tests::client_executes_correlated_requests_and_maps_errors: test
+tests::token_is_redacted_and_limits_are_validated: test
+
+2 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-core/1398342c57ee7220\out\nova_core-1398342c57ee7220.exe)
+document::tests::equality_includes_the_id: test
+document::tests::generated_documents_are_unique: test
+document::tests::id_string_and_bytes: test
+document::tests::insert_get_remove_cycle: test
+document::tests::iteration_is_deterministic_key_order: test
+document::tests::lookup_traverses_nested_documents: test
+error::tests::corruption_flag_is_detected: test
+error::tests::io_error_converts_into_nova_error: test
+error::tests::result_type_is_usable_across_variants: test
+error::tests::structured_errors_display_clearly: test
+log::tests::init_logging_is_idempotent: test
+nova_id::tests::byte_order_matches_creation_time: test
+nova_id::tests::bytes_round_trip: test
+nova_id::tests::from_bytes_rejects_bad_lengths: test
+nova_id::tests::from_str_rejects_malformed_input: test
+nova_id::tests::generated_id_has_correct_shape: test
+nova_id::tests::generated_timestamp_is_close_to_now: test
+nova_id::tests::hex_round_trip_with_and_without_prefix: test
+nova_id::tests::ids_are_copy_and_comparable: test
+nova_id::tests::new_is_pure_and_deterministic: test
+nova_id::tests::statistical_no_collisions_across_threads: test
+nova_id::tests::statistical_no_collisions_in_large_batch: test
+nova_id::tests::uppercase_hex_is_accepted: test
+nova_timestamp::tests::debug_prints_the_timestamp: test
+nova_timestamp::tests::display_matches_iso8601: test
+nova_timestamp::tests::known_instants_format_exactly: test
+nova_timestamp::tests::now_is_recent_and_sane: test
+nova_timestamp::tests::ordering_follows_millis: test
+nova_timestamp::tests::pre_epoch_instants_format_exactly: test
+nova_value::tests::accessors_return_values_when_type_matches: test
+nova_value::tests::every_variant_reports_its_type_name: test
+nova_value::tests::from_conversions_build_the_expected_variants: test
+nova_value::tests::int_and_float_are_distinct_types: test
+nova_value::tests::nested_values_support_deep_equality: test
+version::tests::magic_is_four_ascii_bytes: test
+version::tests::version_matches_registry: test
+
+36 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-executor/f47cca3587ece097\out\nova_executor-f47cca3587ece097.exe)
+durable_state::tests::compound_index_preserves_order_and_left_to_right_errors: test
+durable_state::tests::large_mutations_budget_retained_rows_and_honor_cancellation: test
+durable_state::tests::legacy_nan_preserves_scan_ordering_under_a_float_index: test
+executor::tests::duplicate_insert_does_not_overwrite_memory_backend: test
+executor::tests::explain_and_backend_capabilities_are_explicit: test
+executor::tests::get_filters_sorts_projects_skips_and_limits: test
+executor::tests::indexed_backend_executes_ddl_backfill_and_crud_maintenance: test
+executor::tests::insert_update_delete_and_collection_ddl_execute: test
+executor::tests::missing_null_and_id_semantics_are_explicit: test
+executor::tests::runtime_type_errors_do_not_panic: test
+executor::tests::telemetry_is_literal_free_and_observes_success_and_failure: test
+indexed::tests::failed_index_publication_rolls_back_the_data_mutation: test
+persistent::tests::batch_and_multi_document_update_fail_before_commit: test
+persistent::tests::checkpoint_ahead_of_the_wal_is_rejected: test
+persistent::tests::checkpoint_reclaims_the_wal_prefix_and_preserves_recovery: test
+persistent::tests::checkpoint_then_replay_keeps_documents_indexes_and_ids: test
+persistent::tests::crash_between_checkpoint_publication_and_reclamation_recovers: test
+persistent::tests::generated_mutations_match_a_reference_model_across_recovery: test
+persistent::tests::group_commit_isolates_invalid_or_expired_operations: test
+persistent::tests::missing_checkpoint_after_reclamation_fails_closed: test
+persistent::tests::range_and_equality_preserve_scan_semantics: test
+persistent::tests::replay_discards_truncated_tail_and_rejects_complete_corruption: test
+persistent::tests::successful_append_after_torn_tail_recovers_cleanly: test
+
+23 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-index/26e14f87403976e3\out\nova_index-26e14f87403976e3.exe)
+catalog::tests::corrupt_metadata_and_duplicate_names_are_rejected: test
+catalog::tests::create_backfill_mutate_reopen_and_drop: test
+catalog::tests::missing_null_and_unindexable_values_are_explicit: test
+tests::corrupted_and_truncated_files_never_panic: test
+tests::duplicate_keys_are_sorted_idempotent_and_removable: test
+tests::every_key_type_has_deterministic_ordering: test
+tests::failed_sync_keeps_the_previous_valid_snapshot: test
+tests::inclusive_range_crosses_leaf_boundaries: test
+tests::inserts_split_multiple_levels_and_lookup_exactly: test
+tests::sync_reopen_preserves_tree_and_future_splits: test
+tests::unsupported_values_and_bad_capacities_are_typed_errors: test
+
+11 tests, 0 benchmarks
+     Running unittests lib.rs (<temp>\nova-b1718\debug\build\nova-integration-tests/f036b36223141cfd\out\nova_integration_tests-f036b36223141cfd.exe)
+end_to_end::page_database_reopens_indexes_and_discards_a_failed_write: test
+end_to_end::workload_recommendation_application_and_evaluation_are_end_to_end: test
+telemetry::concurrent_telemetry_recording_preserves_every_complete_event: test
+totality::deterministic_malformed_nbf_inputs_never_panic: test
+totality::deterministic_malformed_novaql_inputs_never_panic: test
+
+5 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-intelligence/078ab65e77e804f0\out\nova_intelligence-078ab65e77e804f0.exe)
+advisor::tests::recommends_selective_repeated_collection_scans_with_evidence: test
+advisor::tests::rejects_invalid_thresholds: test
+advisor::tests::skips_existing_sparse_and_unselective_candidates: test
+analysis::tests::aggregates_and_sorts_workload_dimensions: test
+analysis::tests::empty_and_large_snapshots_are_total: test
+analysis::tests::failures_are_counted_but_excluded_from_success_metrics: test
+assistant::tests::deterministic_mode_needs_no_provider: test
+assistant::tests::invalid_context_and_unbounded_outputs_are_rejected: test
+assistant::tests::provider_receives_grounded_aggregates_and_output_is_display_only: test
+lifecycle::tests::dismissal_is_terminal_and_duplicates_are_rejected: test
+lifecycle::tests::evaluation_compares_baseline_with_indexed_window: test
+lifecycle::tests::evaluation_requires_enough_post_application_evidence: test
+lifecycle::tests::impact_math_reports_regressions_and_handles_zero_baselines: test
+lifecycle::tests::lifecycle_requires_explicit_valid_transitions: test
+tests::sink_preserves_order_and_can_be_cleared: test
+
+15 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-nbf/928d294c52b24d27\out\nova_nbf-928d294c52b24d27.exe)
+tests::empty_document_round_trips: test
+tests::encoding_is_independent_of_insertion_order: test
+tests::every_truncation_boundary_is_an_error_and_never_panics: test
+tests::every_value_variant_round_trips: test
+tests::floats_preserve_special_values_and_canonicalize_nan: test
+tests::rejects_bad_magic_version_root_tag_and_trailing_bytes: test
+tests::rejects_depth_bombs_without_panicking: test
+tests::rejects_duplicate_fields: test
+tests::rejects_non_minimal_overlong_overflowing_and_truncated_varints: test
+tests::rejects_unknown_tag_invalid_utf8_and_impossible_lengths_or_counts: test
+varint::tests::boundary_values_round_trip_minimally: test
+
+11 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-planner/bd4a642d3fcdcd41\out\nova_planner-bd4a642d3fcdcd41.exe)
+tests::compound_range_predicates_use_index: test
+tests::equality_and_conjunction_choose_deterministic_index: test
+tests::equality_on_integer_preferred_over_range: test
+tests::explain_text_is_stable: test
+tests::primary_key_lookup: test
+tests::range_predicate_uses_index: test
+tests::range_with_different_field_falls_back: test
+tests::unsupported_predicates_and_types_fall_back_to_scan: test
+
+8 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-query/09b6ad6dfb868271\out\nova_query-09b6ad6dfb868271.exe)
+lexer::tests::comments_and_whitespace_are_discarded: test
+lexer::tests::keywords_are_case_insensitive_but_identifiers_keep_case: test
+lexer::tests::lexes_a_representative_novaql_pipeline: test
+lexer::tests::lexes_document_literals_punctuation_and_operators: test
+lexer::tests::malformed_input_returns_spanned_errors_without_panicking: test
+lexer::tests::numeric_forms_are_typed: test
+lexer::tests::strings_decode_json_escapes_unicode_and_surrogate_pairs: test
+lexer::tests::unicode_identifiers_and_byte_spans_are_preserved: test
+parser::tests::lexical_errors_are_preserved: test
+parser::tests::parentheses_and_unary_operators_override_precedence: test
+parser::tests::parses_collection_and_index_ddl: test
+parser::tests::parses_get_pipeline_and_expression_precedence: test
+parser::tests::parses_insert_with_nested_document_and_arrays: test
+parser::tests::parses_update_and_delete_commands: test
+parser::tests::rejects_invalid_or_trailing_syntax_with_spans: test
+
+15 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-server/ef20d555d71b66f3\out\nova_server-ef20d555d71b66f3.exe)
+tests::authenticated_retry_recovers_a_lost_acknowledgment_without_duplicate: test
+tests::authenticated_server_enforces_roles_before_execution: test
+tests::concurrent_writers_do_not_lose_increments: test
+tests::idle_session_reuses_socket_and_does_not_delay_shutdown: test
+tests::protocol_round_trips_and_rejects_corruption_and_limits: test
+tests::tcp_server_executes_queries_reports_parse_errors_and_shuts_down: test
+
+6 tests, 0 benchmarks
+     Running unittests src\main.rs (<temp>\nova-b1718\debug\build\nova-server/6bc98bc58a246ae0\out\nova_server-6bc98bc58a246ae0.exe)
+0 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-storage/3cebc5055bac9a37\out\nova_storage-3cebc5055bac9a37.exe)
+checksum::tests::matches_standard_crc32_check_value: test
+checksum::tests::zeroed_range_is_treated_as_zero_bytes: test
+engine::tests::duplicate_ids_are_rejected_without_overwriting: test
+engine::tests::insert_shutdown_restart_and_read: test
+engine::tests::missing_ids_return_none_and_oversized_documents_fail_cleanly: test
+engine::tests::multiple_pages_survive_restart: test
+manager::tests::allocate_write_reopen_and_read_pages: test
+manager::tests::detects_checksum_corruption_on_read: test
+manager::tests::durable_append_and_write_need_no_explicit_sync: test
+manager::tests::rejects_unallocated_pages_and_misaligned_files: test
+page::tests::corruption_and_unknown_versions_are_typed_errors: test
+page::tests::empty_page_round_trips: test
+page::tests::insertion_fails_cleanly_when_page_is_full: test
+page::tests::malformed_page_never_panics_at_any_input_length: test
+page::tests::records_round_trip_and_deleted_slot_is_reused: test
+page::tests::removed_slots_survive_serialization: test
+
+16 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-transaction/505d6710f9bc53d8\out\nova_transaction-505d6710f9bc53d8.exe)
+tests::manager_is_thread_safe_and_releases_locks_on_commit: test
+tests::shared_locks_coexist_and_exclusive_locks_conflict: test
+tests::terminal_states_are_durable_and_cannot_transition_twice: test
+
+3 tests, 0 benchmarks
+     Running unittests src\lib.rs (<temp>\nova-b1718\debug\build\nova-wal/e2ee49ec79eabc1e\out\nova_wal-e2ee49ec79eabc1e.exe)
+tests::append_flush_and_reopen_preserve_records_and_lsns: test
+tests::recovery_replays_only_committed_transactions_and_is_idempotent: test
+tests::torn_tail_is_truncated_but_complete_corruption_is_rejected: test
+
+3 tests, 0 benchmarks
+   Doc-tests nova_auth
+0 tests, 0 benchmarks
+   Doc-tests nova_buffer
+0 tests, 0 benchmarks
+   Doc-tests nova_client
+0 tests, 0 benchmarks
+   Doc-tests nova_core
+0 tests, 0 benchmarks
+   Doc-tests nova_executor
+0 tests, 0 benchmarks
+   Doc-tests nova_index
+0 tests, 0 benchmarks
+   Doc-tests nova_integration_tests
+0 tests, 0 benchmarks
+   Doc-tests nova_intelligence
+0 tests, 0 benchmarks
+   Doc-tests nova_nbf
+0 tests, 0 benchmarks
+   Doc-tests nova_planner
+0 tests, 0 benchmarks
+   Doc-tests nova_query
+0 tests, 0 benchmarks
+   Doc-tests nova_server
+0 tests, 0 benchmarks
+   Doc-tests nova_storage
+0 tests, 0 benchmarks
+   Doc-tests nova_transaction
+0 tests, 0 benchmarks
+   Doc-tests nova_wal
+0 tests, 0 benchmarks

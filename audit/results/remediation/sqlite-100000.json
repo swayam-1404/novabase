@@ -1,0 +1,94 @@
+{
+  "engine": "sqlite",
+  "size": 100000,
+  "mode": "fast",
+  "notes": [],
+  "expected": {
+    "score42": 1000,
+    "age_range": 18334,
+    "active": 33334
+  },
+  "version": "3.53.4",
+  "load": {
+    "seconds": 0.681
+  },
+  "index_build": {
+    "seconds": 0.352
+  },
+  "correctness": {
+    "rows": 100000,
+    "score42": 1000,
+    "age_range": 18334,
+    "active": 33334
+  },
+  "disk_bytes": 9613992,
+  "point": {
+    "count": 300,
+    "p50_ms": 0.009,
+    "p95_ms": 0.011,
+    "p99_ms": 0.016,
+    "mean_ms": 0.01,
+    "errors": 0
+  },
+  "index_equality": {
+    "count": 300,
+    "p50_ms": 0.037,
+    "p95_ms": 0.043,
+    "p99_ms": 0.057,
+    "mean_ms": 0.038,
+    "errors": 0
+  },
+  "index_range": {
+    "count": 300,
+    "p50_ms": 0.039,
+    "p95_ms": 0.046,
+    "p99_ms": 0.062,
+    "mean_ms": 0.048,
+    "errors": 0
+  },
+  "scan": {
+    "count": 50,
+    "p50_ms": 6.945,
+    "p95_ms": 26.234,
+    "p99_ms": 32.809,
+    "mean_ms": 10.062,
+    "errors": 0
+  },
+  "update": {
+    "count": 150,
+    "p50_ms": 0.061,
+    "p95_ms": 0.162,
+    "p99_ms": 0.234,
+    "mean_ms": 0.087,
+    "errors": 0
+  },
+  "delete": {
+    "count": 150,
+    "p50_ms": 0.065,
+    "p95_ms": 0.1,
+    "p99_ms": 1.004,
+    "mean_ms": 0.072,
+    "errors": 0
+  },
+  "concurrency": [
+    {
+      "threads": 1,
+      "qps": 53961.0,
+      "errors": 0
+    },
+    {
+      "threads": 4,
+      "qps": 180130.1,
+      "errors": 0
+    },
+    {
+      "threads": 8,
+      "qps": 69319.5,
+      "errors": 0
+    }
+  ],
+  "status": "ok",
+  "wall_seconds": 7.932,
+  "rss_mb": 33.5,
+  "cpu_seconds": 17.31
+}

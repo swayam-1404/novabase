@@ -1,0 +1,1742 @@
+{
+  "generated_from": "results/b1718/*",
+  "engines": [
+    "novadb-server",
+    "novadb-server-indexed",
+    "sqlite",
+    "postgres",
+    "mongo",
+    "redis",
+    "duckdb"
+  ],
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "cells": {
+    "mongo": {
+      "1000": {
+        "status": "ok",
+        "load_seconds": 0.024,
+        "load_failures": null,
+        "index_build_seconds": 0.05,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.296,
+          "index_equality": 0.383,
+          "index_range": 0.412,
+          "scan": 0.982,
+          "update": 0.391,
+          "delete": 0.375
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.531,
+          "index_equality": 0.638,
+          "index_range": 0.75,
+          "scan": 1.399,
+          "update": 0.777,
+          "delete": 0.747
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.715,
+          "index_equality": 0.781,
+          "index_range": 1.171,
+          "scan": 1.404,
+          "update": 0.833,
+          "delete": 1.082
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 2913.8,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 6164.3,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 5922.2,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 138.6,
+        "disk_bytes": 4096,
+        "correctness": {
+          "rows": 1000,
+          "score42": 10,
+          "age_range": 184,
+          "active": 334
+        },
+        "error_samples": null
+      },
+      "10000": {
+        "status": "ok",
+        "load_seconds": 0.062,
+        "load_failures": null,
+        "index_build_seconds": 0.093,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.282,
+          "index_equality": 0.377,
+          "index_range": 0.417,
+          "scan": 3.603,
+          "update": 0.41,
+          "delete": 0.335
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.494,
+          "index_equality": 0.647,
+          "index_range": 0.705,
+          "scan": 4.591,
+          "update": 0.649,
+          "delete": 0.644
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.635,
+          "index_equality": 0.858,
+          "index_range": 0.937,
+          "scan": 4.605,
+          "update": 0.893,
+          "delete": 0.767
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 3144.7,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 6351.8,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 6131.0,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 142.4,
+        "disk_bytes": 4096,
+        "correctness": {
+          "rows": 10000,
+          "score42": 100,
+          "age_range": 1834,
+          "active": 3334
+        },
+        "error_samples": null
+      },
+      "100000": {
+        "status": "ok",
+        "load_seconds": 0.546,
+        "load_failures": null,
+        "index_build_seconds": 0.572,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.302,
+          "index_equality": 0.377,
+          "index_range": 0.428,
+          "scan": 26.096,
+          "update": 0.394,
+          "delete": 0.378
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.516,
+          "index_equality": 0.655,
+          "index_range": 0.734,
+          "scan": 26.834,
+          "update": 0.754,
+          "delete": 0.616
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.643,
+          "index_equality": 0.785,
+          "index_range": 0.98,
+          "scan": 27.152,
+          "update": 0.905,
+          "delete": 0.71
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 3071.8,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 6217.3,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 5930.6,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 180.6,
+        "disk_bytes": 4096,
+        "correctness": {
+          "rows": 100000,
+          "score42": 1000,
+          "age_range": 18334,
+          "active": 33334
+        },
+        "error_samples": null
+      },
+      "1000000": {
+        "status": "ok",
+        "load_seconds": 5.246,
+        "load_failures": null,
+        "index_build_seconds": 5.694,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.321,
+          "index_equality": 0.41,
+          "index_range": 0.392,
+          "scan": 263.866,
+          "update": 0.584,
+          "delete": 0.476
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.595,
+          "index_equality": 0.739,
+          "index_range": 0.684,
+          "scan": 280.713,
+          "update": 1.111,
+          "delete": 0.966
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.712,
+          "index_equality": 1.052,
+          "index_range": 0.803,
+          "scan": 294.47,
+          "update": 1.368,
+          "delete": 0.993
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 2956.1,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 6153.2,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 5958.9,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 457.2,
+        "disk_bytes": 17809408,
+        "correctness": {
+          "rows": 1000000,
+          "score42": 10000,
+          "age_range": 183334,
+          "active": 333334
+        },
+        "error_samples": null
+      }
+    },
+    "postgres": {
+      "1000": {
+        "status": "ok",
+        "load_seconds": 0.021,
+        "load_failures": null,
+        "index_build_seconds": 0.012,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.09,
+          "index_equality": 0.099,
+          "index_range": 0.098,
+          "scan": 0.155,
+          "update": 0.114,
+          "delete": 0.086
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.144,
+          "index_equality": 0.177,
+          "index_range": 0.178,
+          "scan": 0.239,
+          "update": 0.221,
+          "delete": 0.135
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.283,
+          "index_equality": 0.312,
+          "index_range": 0.291,
+          "scan": 0.301,
+          "update": 0.296,
+          "delete": 0.205
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 9007.4,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 14870.3,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 12888.8,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 26.0,
+        "disk_bytes": 8541887,
+        "correctness": {
+          "rows": 1000,
+          "score42": 10,
+          "age_range": 184,
+          "active": 334
+        },
+        "error_samples": null
+      },
+      "10000": {
+        "status": "ok",
+        "load_seconds": 0.235,
+        "load_failures": null,
+        "index_build_seconds": 0.031,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.119,
+          "index_equality": 0.143,
+          "index_range": 0.139,
+          "scan": 1.031,
+          "update": 0.146,
+          "delete": 0.096
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.228,
+          "index_equality": 0.239,
+          "index_range": 0.203,
+          "scan": 1.711,
+          "update": 0.251,
+          "delete": 0.156
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.344,
+          "index_equality": 0.418,
+          "index_range": 0.324,
+          "scan": 1.726,
+          "update": 0.452,
+          "delete": 0.25
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 8901.4,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 14992.8,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 12999.8,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 26.0,
+        "disk_bytes": 9844415,
+        "correctness": {
+          "rows": 10000,
+          "score42": 100,
+          "age_range": 1834,
+          "active": 3334
+        },
+        "error_samples": null
+      },
+      "100000": {
+        "status": "ok",
+        "load_seconds": 2.064,
+        "load_failures": null,
+        "index_build_seconds": 0.147,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.091,
+          "index_equality": 0.171,
+          "index_range": 0.097,
+          "scan": 6.286,
+          "update": 0.133,
+          "delete": 0.088
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.156,
+          "index_equality": 0.302,
+          "index_range": 0.182,
+          "scan": 6.7,
+          "update": 0.232,
+          "delete": 0.146
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.207,
+          "index_equality": 0.371,
+          "index_range": 0.256,
+          "scan": 7.094,
+          "update": 0.296,
+          "delete": 0.196
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 9134.0,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 15027.4,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 12825.8,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 26.0,
+        "disk_bytes": 22992575,
+        "correctness": {
+          "rows": 100000,
+          "score42": 1000,
+          "age_range": 18334,
+          "active": 33334
+        },
+        "error_samples": null
+      },
+      "1000000": {
+        "status": "ok",
+        "load_seconds": 20.741,
+        "load_failures": null,
+        "index_build_seconds": 0.947,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.102,
+          "index_equality": 0.213,
+          "index_range": 0.101,
+          "scan": 54.127,
+          "update": 0.15,
+          "delete": 0.089
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.158,
+          "index_equality": 0.281,
+          "index_range": 0.183,
+          "scan": 135.638,
+          "update": 0.248,
+          "delete": 0.128
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.223,
+          "index_equality": 0.325,
+          "index_range": 0.269,
+          "scan": 145.85,
+          "update": 0.3,
+          "delete": 0.197
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 8965.5,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 14829.4,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 12824.1,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 25.9,
+        "disk_bytes": 153753279,
+        "correctness": {
+          "rows": 1000000,
+          "score42": 10000,
+          "age_range": 183334,
+          "active": 333334
+        },
+        "error_samples": null
+      }
+    },
+    "sqlite": {
+      "1000": {
+        "status": "ok",
+        "load_seconds": 0.002,
+        "load_failures": null,
+        "index_build_seconds": 0.001,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.004,
+          "index_equality": 0.011,
+          "index_range": 0.02,
+          "scan": 0.032,
+          "update": 0.023,
+          "delete": 0.032
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.005,
+          "index_equality": 0.012,
+          "index_range": 0.02,
+          "scan": 0.043,
+          "update": 0.056,
+          "delete": 0.06
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.008,
+          "index_equality": 0.015,
+          "index_range": 0.025,
+          "scan": 0.066,
+          "update": 0.067,
+          "delete": 0.082
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 180037.9,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 266153.7,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 74868.8,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 25.1,
+        "disk_bytes": 139896,
+        "correctness": {
+          "rows": 1000,
+          "score42": 10,
+          "age_range": 184,
+          "active": 334
+        },
+        "error_samples": null
+      },
+      "10000": {
+        "status": "ok",
+        "load_seconds": 0.016,
+        "load_failures": null,
+        "index_build_seconds": 0.006,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.004,
+          "index_equality": 0.019,
+          "index_range": 0.02,
+          "scan": 0.289,
+          "update": 0.024,
+          "delete": 0.033
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.005,
+          "index_equality": 0.02,
+          "index_range": 0.021,
+          "scan": 0.366,
+          "update": 0.077,
+          "delete": 0.068
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.006,
+          "index_equality": 0.021,
+          "index_range": 0.032,
+          "scan": 0.459,
+          "update": 0.123,
+          "delete": 0.092
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 176798.1,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 241351.6,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 75764.7,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 25.8,
+        "disk_bytes": 926816,
+        "correctness": {
+          "rows": 10000,
+          "score42": 100,
+          "age_range": 1834,
+          "active": 3334
+        },
+        "error_samples": null
+      },
+      "100000": {
+        "status": "ok",
+        "load_seconds": 0.189,
+        "load_failures": null,
+        "index_build_seconds": 0.111,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.005,
+          "index_equality": 0.02,
+          "index_range": 0.02,
+          "scan": 3.118,
+          "update": 0.032,
+          "delete": 0.033
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.006,
+          "index_equality": 0.02,
+          "index_range": 0.021,
+          "scan": 3.396,
+          "update": 0.073,
+          "delete": 0.051
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.007,
+          "index_equality": 0.03,
+          "index_range": 0.037,
+          "scan": 3.559,
+          "update": 0.093,
+          "delete": 0.075
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 169813.3,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 257461.9,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 74926.2,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 33.5,
+        "disk_bytes": 9613992,
+        "correctness": {
+          "rows": 100000,
+          "score42": 1000,
+          "age_range": 18334,
+          "active": 33334
+        },
+        "error_samples": null
+      },
+      "1000000": {
+        "status": "ok",
+        "load_seconds": 2.305,
+        "load_failures": null,
+        "index_build_seconds": 1.674,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.008,
+          "index_equality": 0.02,
+          "index_range": 0.021,
+          "scan": 33.026,
+          "update": 0.07,
+          "delete": 0.035
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.009,
+          "index_equality": 0.034,
+          "index_range": 0.041,
+          "scan": 35.106,
+          "update": 0.124,
+          "delete": 0.069
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.011,
+          "index_equality": 0.038,
+          "index_range": 0.046,
+          "scan": 35.849,
+          "update": 0.472,
+          "delete": 0.078
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 166075.8,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 259650.3,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 75308.3,
+            "errors": 0
+          }
+        ],
+        "crud_errors": null,
+        "rss_mb": 119.9,
+        "disk_bytes": 77835288,
+        "correctness": {
+          "rows": 1000000,
+          "score42": 10000,
+          "age_range": 183334,
+          "active": 333334
+        },
+        "error_samples": null
+      }
+    },
+    "novadb-server-indexed": {
+      "1000": {
+        "status": "ok",
+        "load_seconds": 0.158,
+        "load_failures": 0,
+        "index_build_seconds": 0.007,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.045,
+          "index_equality": 0.058,
+          "index_range": 0.095,
+          "scan": 0.069,
+          "update": 1.145,
+          "delete": 1.175
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.109,
+          "index_equality": 0.112,
+          "index_range": 0.159,
+          "scan": 0.086,
+          "update": 1.528,
+          "delete": 1.383
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.224,
+          "index_equality": 0.14,
+          "index_range": 0.226,
+          "scan": 0.086,
+          "update": 7.674,
+          "delete": 1.572
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 5128.5,
+            "ops": 10,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 18277.4,
+            "ops": 40,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 24810.8,
+            "ops": 80,
+            "errors": 0
+          },
+          {
+            "threads": 16,
+            "qps": 32448.3,
+            "ops": 153,
+            "errors": 7
+          }
+        ],
+        "crud_errors": {
+          "update": 0,
+          "delete": 0
+        },
+        "rss_mb": 7.9,
+        "disk_bytes": null,
+        "correctness": {
+          "rows": null,
+          "score42": 10,
+          "expected_score42": 10,
+          "match": true
+        },
+        "error_samples": []
+      },
+      "10000": {
+        "status": "ok",
+        "load_seconds": 1.25,
+        "load_failures": 0,
+        "index_build_seconds": 0.02,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.048,
+          "index_equality": 0.071,
+          "index_range": 0.075,
+          "scan": 0.077,
+          "update": 1.125,
+          "delete": 1.126
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.081,
+          "index_equality": 0.093,
+          "index_range": 0.133,
+          "scan": 0.091,
+          "update": 1.389,
+          "delete": 1.324
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.142,
+          "index_equality": 0.128,
+          "index_range": 0.182,
+          "scan": 0.091,
+          "update": 9.397,
+          "delete": 1.442
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 7205.6,
+            "ops": 10,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 21027.2,
+            "ops": 40,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 32242.5,
+            "ops": 80,
+            "errors": 0
+          },
+          {
+            "threads": 16,
+            "qps": 34987.2,
+            "ops": 160,
+            "errors": 0
+          }
+        ],
+        "crud_errors": {
+          "update": 0,
+          "delete": 0
+        },
+        "rss_mb": 8.2,
+        "disk_bytes": null,
+        "correctness": {
+          "rows": null,
+          "score42": 100,
+          "expected_score42": 100,
+          "match": true
+        },
+        "error_samples": []
+      },
+      "100000": {
+        "status": "ok",
+        "load_seconds": 14.662,
+        "load_failures": 0,
+        "index_build_seconds": 0.22,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.048,
+          "index_equality": 0.07,
+          "index_range": 0.076,
+          "scan": 0.072,
+          "update": 1.264,
+          "delete": 1.203
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.109,
+          "index_equality": 0.112,
+          "index_range": 0.153,
+          "scan": 0.103,
+          "update": 1.519,
+          "delete": 1.383
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.127,
+          "index_equality": 0.215,
+          "index_range": 0.235,
+          "scan": 0.103,
+          "update": 17.112,
+          "delete": 1.507
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 6985.2,
+            "ops": 10,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 24970.3,
+            "ops": 40,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 35271.8,
+            "ops": 80,
+            "errors": 0
+          },
+          {
+            "threads": 16,
+            "qps": 33563.4,
+            "ops": 160,
+            "errors": 0
+          }
+        ],
+        "crud_errors": {
+          "update": 0,
+          "delete": 0
+        },
+        "rss_mb": 104.1,
+        "disk_bytes": null,
+        "correctness": {
+          "rows": null,
+          "score42": 1000,
+          "expected_score42": 1000,
+          "match": true
+        },
+        "error_samples": []
+      },
+      "1000000": {
+        "status": "ok",
+        "load_seconds": 199.547,
+        "load_failures": 0,
+        "index_build_seconds": 1.884,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.054,
+          "index_equality": 0.092,
+          "index_range": 0.092,
+          "scan": 0.079,
+          "update": 1.414,
+          "delete": 1.28
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.126,
+          "index_equality": 0.178,
+          "index_range": 0.185,
+          "scan": 0.092,
+          "update": 8.907,
+          "delete": 1.31
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.126,
+          "index_equality": 0.178,
+          "index_range": 0.185,
+          "scan": 0.092,
+          "update": 8.907,
+          "delete": 1.31
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 2005.0,
+            "ops": 2,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 7821.7,
+            "ops": 8,
+            "errors": 0
+          }
+        ],
+        "crud_errors": {
+          "update": 0,
+          "delete": 0
+        },
+        "rss_mb": 1178.3,
+        "disk_bytes": null,
+        "correctness": {
+          "rows": null,
+          "score42": 10000,
+          "expected_score42": 10000,
+          "match": true
+        },
+        "error_samples": []
+      }
+    },
+    "novadb-server": {
+      "1000": {
+        "status": "ok",
+        "load_seconds": 0.166,
+        "load_failures": 0,
+        "index_build_seconds": null,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.09,
+          "index_equality": 0.132,
+          "index_range": 0.173,
+          "scan": 0.072,
+          "update": 1.4,
+          "delete": 1.38
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 0.157,
+          "index_equality": 0.219,
+          "index_range": 0.276,
+          "scan": 0.077,
+          "update": 1.73,
+          "delete": 1.746
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 0.245,
+          "index_equality": 0.278,
+          "index_range": 0.324,
+          "scan": 0.077,
+          "update": 12.671,
+          "delete": 1.793
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 5257.9,
+            "ops": 10,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 19273.4,
+            "ops": 40,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 23542.6,
+            "ops": 80,
+            "errors": 0
+          },
+          {
+            "threads": 16,
+            "qps": 23506.6,
+            "ops": 153,
+            "errors": 7
+          }
+        ],
+        "crud_errors": {
+          "update": 0,
+          "delete": 0
+        },
+        "rss_mb": 6.7,
+        "disk_bytes": null,
+        "correctness": {
+          "rows": null,
+          "score42": 10,
+          "expected_score42": 10,
+          "match": true
+        },
+        "error_samples": []
+      },
+      "10000": {
+        "status": "ok",
+        "load_seconds": 1.304,
+        "load_failures": 0,
+        "index_build_seconds": null,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 0.662,
+          "index_equality": 0.215,
+          "index_range": 1.922,
+          "scan": 0.112,
+          "update": 3.977,
+          "delete": 4.058
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 1.774,
+          "index_equality": 0.424,
+          "index_range": 2.986,
+          "scan": 0.138,
+          "update": 4.945,
+          "delete": 4.711
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 2.241,
+          "index_equality": 0.476,
+          "index_range": 3.49,
+          "scan": 0.138,
+          "update": 60.296,
+          "delete": 9.836
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 3400.8,
+            "ops": 10,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 4948.0,
+            "ops": 40,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 4593.8,
+            "ops": 80,
+            "errors": 0
+          },
+          {
+            "threads": 16,
+            "qps": 6094.4,
+            "ops": 160,
+            "errors": 0
+          }
+        ],
+        "crud_errors": {
+          "update": 0,
+          "delete": 0
+        },
+        "rss_mb": 8.2,
+        "disk_bytes": null,
+        "correctness": {
+          "rows": null,
+          "score42": 100,
+          "expected_score42": 100,
+          "match": true
+        },
+        "error_samples": []
+      },
+      "100000": {
+        "status": "ok",
+        "load_seconds": 12.845,
+        "load_failures": 0,
+        "index_build_seconds": null,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 13.944,
+          "index_equality": 0.203,
+          "index_range": 30.644,
+          "scan": 0.11,
+          "update": 42.789,
+          "delete": 43.298
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 26.55,
+          "index_equality": 0.342,
+          "index_range": 33.219,
+          "scan": 0.332,
+          "update": 54.806,
+          "delete": 45.522
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 27.301,
+          "index_equality": 0.45,
+          "index_range": 35.462,
+          "scan": 0.332,
+          "update": 75.654,
+          "delete": 45.692
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 3482.6,
+            "ops": 10,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 3162.0,
+            "ops": 40,
+            "errors": 0
+          },
+          {
+            "threads": 8,
+            "qps": 2865.4,
+            "ops": 80,
+            "errors": 0
+          },
+          {
+            "threads": 16,
+            "qps": 1285.3,
+            "ops": 160,
+            "errors": 0
+          }
+        ],
+        "crud_errors": {
+          "update": 0,
+          "delete": 0
+        },
+        "rss_mb": 107.3,
+        "disk_bytes": null,
+        "correctness": {
+          "rows": null,
+          "score42": 1000,
+          "expected_score42": 1000,
+          "match": true
+        },
+        "error_samples": []
+      },
+      "1000000": {
+        "status": "ok",
+        "load_seconds": 218.284,
+        "load_failures": 0,
+        "index_build_seconds": null,
+        "p50": {
+          "load": null,
+          "index_build": null,
+          "point": 105.853,
+          "index_equality": 0.363,
+          "index_range": 294.226,
+          "scan": 0.131,
+          "update": 283.644,
+          "delete": 306.366
+        },
+        "p95": {
+          "load": null,
+          "index_build": null,
+          "point": 251.518,
+          "index_equality": 1.067,
+          "index_range": 298.597,
+          "scan": 0.403,
+          "update": 291.275,
+          "delete": 326.961
+        },
+        "p99": {
+          "load": null,
+          "index_build": null,
+          "point": 251.518,
+          "index_equality": 1.067,
+          "index_range": 298.597,
+          "scan": 0.403,
+          "update": 291.275,
+          "delete": 326.961
+        },
+        "concurrency": [
+          {
+            "threads": 1,
+            "qps": 1395.8,
+            "ops": 2,
+            "errors": 0
+          },
+          {
+            "threads": 4,
+            "qps": 2292.9,
+            "ops": 8,
+            "errors": 0
+          }
+        ],
+        "crud_errors": {
+          "update": 0,
+          "delete": 0
+        },
+        "rss_mb": 1023.2,
+        "disk_bytes": null,
+        "correctness": {
+          "rows": null,
+          "score42": 10000,
+          "expected_score42": 10000,
+          "match": true
+        },
+        "error_samples": []
+      }
+    }
+  },
+  "notes": {
+    "novadb-server": "TCP workload without secondary indexes. The scan metric returns at most 20 matching documents.",
+    "redis": "No native query language; ZSET indexes maintained manually by the harness.",
+    "duckdb": "Embedded OLAP; single connection.",
+    "novadb-server-indexed": "Same TCP workload with indexes on name, score and age created after load. See each run's report for plan selection."
+  },
+  "novadb_in_process": {},
+  "atomicity": [
+    {
+      "suite": "atomicity-and-index",
+      "case": "update-failure-is-atomic",
+      "passed": true,
+      "expected": "error; no document updated and all 3 documents retained",
+      "actual": "result=Err(Internal(\"injected replace failure\")); updated=0; documents=3"
+    },
+    {
+      "suite": "atomicity-and-index",
+      "case": "delete-failure-is-atomic",
+      "passed": true,
+      "expected": "error; no document deleted and all 3 documents retained",
+      "actual": "result=Err(Internal(\"injected delete failure\")); remaining=3"
+    },
+    {
+      "suite": "atomicity-and-index",
+      "case": "index-failure-rolls-back",
+      "passed": true,
+      "expected": "insert error; data store has 1 doc; in-memory index has 0; durable index has 0",
+      "actual": "inserted=Err(Io(Os { code: 5, kind: PermissionDenied, message: \"Access is denied.\" })); inner_count=1; in_memory_lookup=0; durable_lookup=0"
+    },
+    {
+      "suite": "atomicity-and-index",
+      "case": "index-scan-fetches-only-matches",
+      "passed": true,
+      "expected": "index plan should fetch the ~20 matching documents, not scan 2,000",
+      "actual": "returned=20; backend_scan_calls=0; scanned=0; get_many_calls=1; fetched=20"
+    },
+    {
+      "suite": "atomicity-and-index",
+      "case": "index-leftover-temp-is-ignored",
+      "passed": true,
+      "expected": "an interrupted sync leaves an ignored temporary file and the previous snapshot opens",
+      "actual": "reopen_ok=true; recovered=1"
+    },
+    {
+      "suite": "atomicity-and-index",
+      "case": "index-torn-snapshot-is-rejected",
+      "passed": true,
+      "expected": "a manually truncated live snapshot is rejected as corruption",
+      "actual": "reopen=Err(Corruption(\"index checksum mismatch\"))"
+    }
+  ],
+  "semantics": [
+    {
+      "suite": "semantics",
+      "case": "get-all",
+      "query": "c.get {}",
+      "passed": true,
+      "expected": "ids=[1, 2, 3, 4, 5, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "int-equality",
+      "query": "c.get { age == 36 }",
+      "passed": true,
+      "expected": "ids=[1]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "int-float-strict",
+      "query": "c.get { age == 36.0 }",
+      "passed": true,
+      "expected": "ids=[]",
+      "actual": "Documents([])"
+    },
+    {
+      "suite": "semantics",
+      "case": "not-equal-cross-type",
+      "query": "c.get { age != 36.0 }",
+      "passed": true,
+      "expected": "ids=[1, 2, 3, 4, 5, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "missing-not-null",
+      "query": "c.get { rank != null }",
+      "passed": true,
+      "expected": "ids=[1, 2, 3, 4, 5, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "null-equality",
+      "query": "c.get { nil == null }",
+      "passed": true,
+      "expected": "ids=[1, 2, 3, 4, 5]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "contains-string",
+      "query": "c.get { name != \"Sparse\" and tags contains \"rust\" }",
+      "passed": true,
+      "expected": "ids=[1, 3, 5]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "contains-case-sensitive",
+      "query": "c.get { name != \"Sparse\" and tags contains \"Rust\" }",
+      "passed": true,
+      "expected": "ids=[]",
+      "actual": "Documents([])"
+    },
+    {
+      "suite": "semantics",
+      "case": "contains-missing-field",
+      "query": "c.get { tags contains \"rust\" }",
+      "passed": true,
+      "expected": "ids=[1, 3, 5]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "object-equality",
+      "query": "c.get { nested == {state: \"Odisha\", zone: 1} }",
+      "passed": true,
+      "expected": "ids=[1]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "id-string-query",
+      "query": "c.get { _id == \"00000000000000010000000000000001\" }",
+      "passed": true,
+      "expected": "ids=[]",
+      "actual": "Documents([])"
+    },
+    {
+      "suite": "semantics",
+      "case": "id-string-query-documented-behavior",
+      "query": "c.get { _id == \"00000000000000010101010101010101\" }",
+      "passed": true,
+      "expected": "ids=[1]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "id-string-prefixed-query-documented-behavior",
+      "query": "c.get { _id == \"nova_00000000000000010101010101010101\" }",
+      "passed": true,
+      "expected": "ids=[1]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "id-self-equality",
+      "query": "c.get { _id == _id }",
+      "passed": true,
+      "expected": "ids=[1, 2, 3, 4, 5, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "ordering",
+      "query": "c.get { age < 40 }",
+      "passed": true,
+      "expected": "ids=[1, 2, 4, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "boolean-precedence",
+      "query": "c.get { active == true and (score >= 90 or city == \"Delhi\") }",
+      "passed": true,
+      "expected": "ids=[1, 4]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "short-circuit-and",
+      "query": "c.get { false and score / 0 > 1 }",
+      "passed": true,
+      "expected": "ids=[]",
+      "actual": "Documents([])"
+    },
+    {
+      "suite": "semantics",
+      "case": "short-circuit-or",
+      "query": "c.get { true or score / 0 > 1 }",
+      "passed": true,
+      "expected": "ids=[1, 2, 3, 4, 5, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "division-by-zero",
+      "query": "c.get { score / 0 > 1 }",
+      "passed": true,
+      "expected": "error contains \"division by zero\"",
+      "actual": "invalid argument: query execution: integer arithmetic overflow or division by zero"
+    },
+    {
+      "suite": "semantics",
+      "case": "integer-overflow",
+      "query": "c.get { 9223372036854775807 + 1 > 0 }",
+      "passed": true,
+      "expected": "error contains \"overflow\"",
+      "actual": "invalid argument: query execution: integer arithmetic overflow or division by zero"
+    },
+    {
+      "suite": "semantics",
+      "case": "float-division-by-zero",
+      "query": "c.get { 1.0 / 0.0 > 0 }",
+      "passed": true,
+      "expected": "error contains \"division by zero\"",
+      "actual": "invalid argument: query execution: floating-point division by zero"
+    },
+    {
+      "suite": "semantics",
+      "case": "mixed-arithmetic",
+      "query": "c.get { score + 1.0 > 0 }",
+      "passed": true,
+      "expected": "error contains \"matching numeric types\"",
+      "actual": "invalid argument: query execution: arithmetic requires matching numeric types, got int64 and float64"
+    },
+    {
+      "suite": "semantics",
+      "case": "not-boolean",
+      "query": "c.get { not active }",
+      "passed": true,
+      "expected": "ids=[2, 5]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "not-integer",
+      "query": "c.get { not 1 }",
+      "passed": true,
+      "expected": "error contains \"does not accept int64\"",
+      "actual": "invalid argument: query execution: operator Not does not accept int64"
+    },
+    {
+      "suite": "semantics",
+      "case": "contains-scalar",
+      "query": "c.get { name contains \"A\" }",
+      "passed": true,
+      "expected": "error contains \"must be an array\"",
+      "actual": "invalid argument: query execution: left operand of `contains` must be an array, got string"
+    },
+    {
+      "suite": "semantics",
+      "case": "sort-missing-null-int",
+      "query": "c.get {} | sort rank",
+      "passed": true,
+      "expected": "ids=[6, 1, 2, 3, 4, 5]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }, Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "sort-desc-missing-null-int",
+      "query": "c.get {} | sort rank desc",
+      "passed": true,
+      "expected": "ids=[5, 4, 3, 2, 1, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "sort-stable-by-scan-order",
+      "query": "c.get {} | sort active",
+      "passed": true,
+      "expected": "ids=[2, 5, 1, 3, 4, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "sort-multikey",
+      "query": "c.get {} | sort city asc, score desc",
+      "passed": true,
+      "expected": "ids=[2, 5, 4, 1, 3, 6]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000020202020202020202), fields: {\"active\": Boolean(false), \"age\": Int64(27), \"city\": String(\"Delhi\"), \"name\": String(\"Bob\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000666666666666666666), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(2)} }), \"nil\": Null, \"rank\": Int64(2), \"score\": Int64(72), \"tags\": Array([String(\"python\")])} }, Document { id: NovaId(nova_00000000000000050505050505050505), fields: {\"active\": Boolean(false), \"age\": Int64(55), \"city\": String(\"Delhi\"), \"name\": String(\"Eve\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000696969696969696969), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(5)} }), \"nil\": Null, \"rank\": Int64(5), \"score\": Int64(60), \"tags\": Array([String(\"db\"), String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000040404040404040404), fields: {\"active\": Boolean(true), \"age\": Int64(19), \"city\": String(\"Kolkata\"), \"name\": String(\"Devi\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000686868686868686868), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(4)} }), \"nil\": Null, \"rank\": Int64(4), \"score\": Int64(95), \"tags\": Array([])} }, Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }, Document { id: NovaId(nova_00000000000000030303030303030303), fields: {\"active\": Boolean(true), \"age\": Int64(41), \"city\": String(\"Pune\"), \"name\": String(\"Chandra\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000676767676767676767), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(3)} }), \"nil\": Null, \"rank\": Int64(3), \"score\": Int64(88), \"tags\": Array([String(\"rust\")])} }, Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "limit-zero",
+      "query": "c.get {} | limit 0",
+      "passed": true,
+      "expected": "ids=[]",
+      "actual": "Documents([])"
+    },
+    {
+      "suite": "semantics",
+      "case": "skip-huge",
+      "query": "c.get {} | skip 999999",
+      "passed": true,
+      "expected": "ids=[]",
+      "actual": "Documents([])"
+    },
+    {
+      "suite": "semantics",
+      "case": "skip-limit",
+      "query": "c.get {} | sort age | skip 2 | limit 2",
+      "passed": true,
+      "expected": "ids=[6, 1]",
+      "actual": "Documents([Document { id: NovaId(nova_00000000000000060606060606060606), fields: {\"active\": Boolean(true), \"age\": Int64(30), \"city\": String(\"Pune\"), \"name\": String(\"Sparse\"), \"score\": Int64(85)} }, Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"active\": Boolean(true), \"age\": Int64(36), \"city\": String(\"Pune\"), \"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\"), \"zone\": Int64(1)} }), \"nil\": Null, \"rank\": Int64(1), \"score\": Int64(91), \"tags\": Array([String(\"rust\"), String(\"db\")])} }])"
+    },
+    {
+      "suite": "semantics",
+      "case": "update-sequential-assignment",
+      "passed": true,
+      "expected": "age=74",
+      "actual": "age=Some(Int64(74))"
+    },
+    {
+      "suite": "semantics",
+      "case": "update-creates-nested-object",
+      "passed": true,
+      "expected": "profile.verified=true",
+      "actual": "Some(Boolean(true))"
+    },
+    {
+      "suite": "semantics",
+      "case": "update-id-rejected",
+      "passed": true,
+      "expected": "error",
+      "actual": "Err(InvalidArgument(\"query execution: the implicit `_id` field cannot be updated\"))"
+    },
+    {
+      "suite": "semantics",
+      "case": "update-filter-sort-limit",
+      "passed": true,
+      "expected": "updated=2 remaining=[1,3]",
+      "actual": "update=Ok(Updated(2)) remaining=[1, 3]"
+    },
+    {
+      "suite": "semantics",
+      "case": "delete-filter-sort-limit",
+      "passed": true,
+      "expected": "deleted=1 remaining=[1,3,4,5,6]",
+      "actual": "delete=Ok(Deleted(1)) remaining=[1, 3, 4, 5, 6]"
+    },
+    {
+      "suite": "semantics",
+      "case": "ddl-create-duplicate-drop-missing",
+      "passed": true,
+      "actual": "create=Ok(CollectionCreated(\"c\")) duplicate=Err(AlreadyExists(\"collection \\\"c\\\"\")) drop_missing=Err(NotFound(\"collection \\\"absent\\\"\"))"
+    },
+    {
+      "suite": "semantics",
+      "case": "insert-nested-objects",
+      "passed": true,
+      "actual": "inserted=Some(NovaId(nova_000001a274464cc6cb34d495bc5cca84))"
+    },
+    {
+      "suite": "semantics",
+      "case": "delete-all",
+      "passed": true,
+      "actual": "Ok(Deleted(6))"
+    },
+    {
+      "suite": "semantics",
+      "case": "projection-nested",
+      "passed": true,
+      "actual": "Ok(Documents([Document { id: NovaId(nova_00000000000000010101010101010101), fields: {\"name\": String(\"Ada\"), \"nested\": Document(Document { id: NovaId(nova_00000000000000656565656565656565), fields: {\"state\": String(\"Odisha\")} })} }]))"
+    },
+    {
+      "suite": "semantics",
+      "case": "sort-array-rejected",
+      "passed": true,
+      "actual": "Err(InvalidArgument(\"query execution: arrays and documents are not sortable\"))"
+    },
+    {
+      "suite": "semantics",
+      "case": "scan-deterministic",
+      "passed": true,
+      "actual": "first=[1, 2, 3, 4, 5, 6] second=[1, 2, 3, 4, 5, 6]"
+    }
+  ]
+}

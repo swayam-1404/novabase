@@ -1,0 +1,19 @@
+[package]
+name = "novadb-audit-harness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+nova-core = { path = "../../crates/nova-core" }
+nova-storage = { path = "../../crates/nova-storage" }
+nova-index = { path = "../../crates/nova-index" }
+nova-query = { path = "../../crates/nova-query" }
+nova-executor = { path = "../../crates/nova-executor" }
+nova-server = { path = "../../crates/nova-server" }
+nova-client = { path = "../../crates/nova-client" }
+
+[profile.release]
+debug = false

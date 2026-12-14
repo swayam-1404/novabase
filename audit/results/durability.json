@@ -1,0 +1,50 @@
+{
+  "audit_date": "2026-12-14",
+  "repository": "D:/workspace/novabase",
+  "head": "ae2507a9ae1cac53df44880e4bef972d5b647f65",
+  "reused_competitors": {
+    "note": "SQLite and DuckDB results are reused from the 2026-12-13 run on the same host; those engines and their storage engines were not modified.",
+    "sqlite_wal_normal": {
+      "expected_rows": 20000,
+      "recovered_rows": 20000,
+      "integrity_check": "ok",
+      "status": "ok"
+    },
+    "sqlite_wal_full": {
+      "expected_rows": 20000,
+      "recovered_rows": 20000,
+      "integrity_check": "ok",
+      "status": "ok"
+    },
+    "duckdb": {
+      "expected_rows": 20000,
+      "recovered_rows": 20000,
+      "status": "ok"
+    }
+  },
+  "novadb_storage_engine": {
+    "documents_written": 400,
+    "documents_recovered_after_process_exit": 400,
+    "crash_file_bytes": 24576,
+    "fsync_on_insert": false,
+    "sync_only_on_shutdown": true,
+    "status": "ok",
+    "qualification": "Survives process exit through the OS page cache. No fsync is issued on insert, so power-loss durability is not provided and was not tested."
+  },
+  "novadb_indexed_backend": {
+    "documents_written": 200,
+    "index_entries_after_restart": 1,
+    "data_documents_after_restart": 0,
+    "recreate": "error: already exists: index \"idx_score\"",
+    "status": "failed",
+    "finding": "Indexes persist but documents do not; the stale index cannot be recreated. IndexedBackend is not a durable store."
+  },
+  "novadb_persistent_server": {
+    "dataset_attempted": 1000,
+    "client_reported_failures": 237,
+    "acknowledged_successes": 763,
+    "documents_recovered_after_sigkill": 945,
+    "status": "ok",
+    "finding": "Snapshot-per-statement commits survive a process kill, but at least 182 statements that returned an error were nevertheless persisted. Commit status is ambiguous to the client."
+  }
+}
