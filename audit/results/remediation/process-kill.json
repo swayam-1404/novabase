@@ -1,0 +1,42 @@
+[
+  {
+    "trial": 0,
+    "initial": 1,
+    "lastReportedCommit": 40,
+    "recovered": 42,
+    "unreported": 1,
+    "leftovers": 0
+  },
+  {
+    "trial": 1,
+    "initial": 1,
+    "lastReportedCommit": 50,
+    "recovered": 52,
+    "unreported": 1,
+    "leftovers": 0
+  },
+  {
+    "trial": 2,
+    "initial": 1,
+    "lastReportedCommit": 60,
+    "recovered": 62,
+    "unreported": 1,
+    "leftovers": 0
+  },
+  {
+    "trial": 3,
+    "initial": 1,
+    "lastReportedCommit": 70,
+    "recovered": 72,
+    "unreported": 1,
+    "leftovers": 0
+  },
+  {
+    "trial": 4,
+    "initial": 1,
+    "lastReportedCommit": 80,
+    "recovered": 82,
+    "unreported": 1,
+    "leftovers": 0
+  }
+]

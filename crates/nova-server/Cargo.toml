@@ -7,10 +7,17 @@ rust-version.workspace = true
 description = "Single-node NovaDB server: protocol, connections, timeouts, structured errors, graceful shutdown"
 
 [dependencies]
+ctrlc = "3"
+mio = { version = "1", features = ["os-poll", "net"] }
+crc32fast = "1"
+sha2 = "0.10"
 nova-auth = { path = "../nova-auth", version = "0.1.0" }
 nova-core = { path = "../nova-core", version = "0.1.0" }
 nova-executor = { path = "../nova-executor", version = "0.1.0" }
 nova-query = { path = "../nova-query", version = "0.1.0" }
+
+[dev-dependencies]
+tempfile = "3"
 
 [lints]
 workspace = true

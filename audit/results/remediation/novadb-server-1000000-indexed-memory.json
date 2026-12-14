@@ -1,0 +1,11 @@
+{
+  "engine": "novadb-server",
+  "n": 1000000,
+  "source": "audit/results/remediation/novadb-server-1000000-indexed-memory.csv",
+  "sampling_interval_seconds": 2,
+  "samples": 113,
+  "sample_seconds": 226.6,
+  "peak_working_set_mib": 1392.8,
+  "peak_private_mib": 1423.6,
+  "note": "Server process sampled while the index-backed 1M TCP load and measurement ran; the sampler itself is excluded from the server figure."
+}

@@ -1,0 +1,2 @@
+CollectionScan(bench) -> Filter
+IndexInterval(bench, audit_name, Included(String("u899901")) to Excluded(String("u899909"))) -> Filter

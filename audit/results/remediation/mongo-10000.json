@@ -1,0 +1,96 @@
+{
+  "engine": "mongo",
+  "size": 10000,
+  "mode": "fast",
+  "notes": [],
+  "expected": {
+    "score42": 100,
+    "age_range": 1834,
+    "active": 3334
+  },
+  "version": null,
+  "load": {
+    "seconds": 0.078
+  },
+  "index_build": {
+    "seconds": 0.164
+  },
+  "correctness": {
+    "rows": 10000,
+    "score42": 100,
+    "age_range": 1834,
+    "active": 3334
+  },
+  "disk_bytes": 4096,
+  "logical_bytes": 755890,
+  "mem_mb": 145,
+  "point": {
+    "count": 300,
+    "p50_ms": 0.945,
+    "p95_ms": 1.241,
+    "p99_ms": 1.477,
+    "mean_ms": 0.936,
+    "errors": 0
+  },
+  "index_equality": {
+    "count": 300,
+    "p50_ms": 0.82,
+    "p95_ms": 1.48,
+    "p99_ms": 1.966,
+    "mean_ms": 0.864,
+    "errors": 0
+  },
+  "index_range": {
+    "count": 300,
+    "p50_ms": 0.7,
+    "p95_ms": 1.287,
+    "p99_ms": 1.525,
+    "mean_ms": 0.74,
+    "errors": 0
+  },
+  "scan": {
+    "count": 20,
+    "p50_ms": 4.444,
+    "p95_ms": 5.871,
+    "p99_ms": 11.629,
+    "mean_ms": 4.906,
+    "errors": 0
+  },
+  "update": {
+    "count": 150,
+    "p50_ms": 0.642,
+    "p95_ms": 1.172,
+    "p99_ms": 1.618,
+    "mean_ms": 0.697,
+    "errors": 0
+  },
+  "delete": {
+    "count": 150,
+    "p50_ms": 0.63,
+    "p95_ms": 1.271,
+    "p99_ms": 1.656,
+    "mean_ms": 0.726,
+    "errors": 0
+  },
+  "concurrency": [
+    {
+      "threads": 1,
+      "qps": 2144.3,
+      "errors": 0
+    },
+    {
+      "threads": 4,
+      "qps": 3210.8,
+      "errors": 0
+    },
+    {
+      "threads": 8,
+      "qps": 1545.8,
+      "errors": 0
+    }
+  ],
+  "status": "ok",
+  "wall_seconds": 7.868,
+  "rss_mb": 146.8,
+  "cpu_seconds": 12.69
+}

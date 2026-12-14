@@ -165,6 +165,27 @@ impl AuthService {
         Ok(token)
     }
 
+    /// Registers an operator-provided, 32-byte hex bearer token for an enabled user.
+    ///
+    /// # Errors
+    /// Returns a validation error, an unknown-user error, or a synchronization error.
+    pub fn register_session(&self, username: &str, token: &str) -> Result<()> {
+        if token.len() != TOKEN_BYTES * 2 || !token.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+            return Err(NovaError::InvalidArgument(
+                "bearer token must contain 64 hex digits".to_owned(),
+            ));
+        }
+        let mut state = self.lock()?;
+        if !state.users.get(username).is_some_and(|user| user.enabled) {
+            return Err(NovaError::NotFound(format!("enabled user {username:?}")));
+        }
+        if state.sessions.contains_key(token) {
+            return Err(NovaError::AlreadyExists("bearer session".to_owned()));
+        }
+        state.sessions.insert(token.to_owned(), username.to_owned());
+        Ok(())
+    }
+
     /// Resolves a bearer token and checks its role.
     ///
     /// # Errors

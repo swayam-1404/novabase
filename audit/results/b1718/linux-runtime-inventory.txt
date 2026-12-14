@@ -1,0 +1,11 @@
+Class not registered
+
+Error code: Wsl/CallMsi/Install/REGDB_E_CLASSNOTREG
+
+If this error was unexpected, please consider searching for existing issues or filing a new issue at https://github.com/microsoft/WSL/issues.
+
+
+docker.exe absent from PATH
+qemu-system-x86_64.exe absent from PATH
+VBoxManage.exe absent from PATH
+vmrun.exe absent from PATH

@@ -177,21 +177,39 @@ impl IndexCatalog {
 
     /// Adds a newly inserted document to all applicable indexes.
     ///
+    /// The in-memory trees and the persisted snapshots are updated together. If
+    /// any write fails, the partially applied entries are reverted and the
+    /// previous snapshots are re-synchronized, so the catalog cannot be left
+    /// ahead of the wrapped data.
+    ///
     /// # Errors
     ///
     /// Returns a typed unindexable-value or persistence error.
     pub fn insert_document(&mut self, collection: &str, document: &Document) -> Result<()> {
         let changes = self.keys_for_document(collection, document)?;
+        let mut undo = Vec::new();
         for (name, key) in changes {
-            if let Some(key) = key {
-                self.indexes
-                    .get_mut(&name)
-                    .ok_or_else(|| NovaError::Internal("index disappeared".to_owned()))?
-                    .tree
-                    .insert(key, document.id())?;
+            let Some(key) = key else { continue };
+            let tree = &mut self
+                .indexes
+                .get_mut(&name)
+                .ok_or_else(|| NovaError::Internal("index disappeared".to_owned()))?
+                .tree;
+            if let Err(error) = tree.insert(key.clone(), document.id()) {
+                self.undo(collection, undo);
+                return Err(error);
             }
+            undo.push(Undo::Remove {
+                name,
+                key,
+                id: document.id(),
+            });
         }
-        self.sync_collection(collection)
+        if let Err(error) = self.sync_collection(collection) {
+            self.undo(collection, undo);
+            return Err(error);
+        }
+        Ok(())
     }
 
     /// Replaces all applicable index entries for a document.
@@ -212,25 +230,45 @@ impl IndexCatalog {
         }
         let old_keys = self.keys_for_document(collection, old)?;
         let new_keys = self.keys_for_document(collection, new)?;
+        let mut undo = Vec::new();
         for ((old_name, old_key), (new_name, new_key)) in old_keys.into_iter().zip(new_keys) {
             if old_name != new_name {
+                self.undo(collection, undo);
                 return Err(NovaError::Internal("index ordering changed".to_owned()));
+            }
+            if old_key == new_key {
+                continue;
             }
             let tree = &mut self
                 .indexes
                 .get_mut(&old_name)
                 .ok_or_else(|| NovaError::Internal("index disappeared".to_owned()))?
                 .tree;
-            if old_key != new_key {
-                if let Some(key) = old_key {
-                    tree.remove(&key, old.id());
+            if let Some(key) = old_key {
+                tree.remove(&key, old.id());
+                undo.push(Undo::Insert {
+                    name: old_name.clone(),
+                    key,
+                    id: old.id(),
+                });
+            }
+            if let Some(key) = new_key {
+                if let Err(error) = tree.insert(key.clone(), new.id()) {
+                    self.undo(collection, undo);
+                    return Err(error);
                 }
-                if let Some(key) = new_key {
-                    tree.insert(key, new.id())?;
-                }
+                undo.push(Undo::Remove {
+                    name: old_name,
+                    key,
+                    id: new.id(),
+                });
             }
         }
-        self.sync_collection(collection)
+        if let Err(error) = self.sync_collection(collection) {
+            self.undo(collection, undo);
+            return Err(error);
+        }
+        Ok(())
     }
 
     /// Removes a document from all applicable indexes.
@@ -240,16 +278,26 @@ impl IndexCatalog {
     /// Returns a typed unindexable-value or persistence error.
     pub fn delete_document(&mut self, collection: &str, document: &Document) -> Result<()> {
         let changes = self.keys_for_document(collection, document)?;
+        let mut undo = Vec::new();
         for (name, key) in changes {
-            if let Some(key) = key {
-                self.indexes
-                    .get_mut(&name)
-                    .ok_or_else(|| NovaError::Internal("index disappeared".to_owned()))?
-                    .tree
-                    .remove(&key, document.id());
-            }
+            let Some(key) = key else { continue };
+            let tree = &mut self
+                .indexes
+                .get_mut(&name)
+                .ok_or_else(|| NovaError::Internal("index disappeared".to_owned()))?
+                .tree;
+            tree.remove(&key, document.id());
+            undo.push(Undo::Insert {
+                name,
+                key,
+                id: document.id(),
+            });
         }
-        self.sync_collection(collection)
+        if let Err(error) = self.sync_collection(collection) {
+            self.undo(collection, undo);
+            return Err(error);
+        }
+        Ok(())
     }
 
     /// Looks up an exact key in a named index.
@@ -300,6 +348,42 @@ impl IndexCatalog {
         }
         Ok(())
     }
+
+    /// Reverts in-memory index mutations and re-persists the reverted state.
+    ///
+    /// A failed synchronization may already have published some indexes for the
+    /// collection. Re-synchronizing after the revert overwrites those snapshots,
+    /// restoring the collection-wide pre-mutation state.
+    fn undo(&mut self, collection: &str, steps: Vec<Undo>) {
+        for step in steps.into_iter().rev() {
+            match step {
+                Undo::Remove { name, key, id } => {
+                    if let Some(index) = self.indexes.get_mut(&name) {
+                        index.tree.remove(&key, id);
+                    }
+                }
+                Undo::Insert { name, key, id } => {
+                    if let Some(index) = self.indexes.get_mut(&name) {
+                        let _ = index.tree.insert(key, id);
+                    }
+                }
+            }
+        }
+        let _ = self.sync_collection(collection);
+    }
+}
+
+enum Undo {
+    Remove {
+        name: String,
+        key: IndexKey,
+        id: NovaId,
+    },
+    Insert {
+        name: String,
+        key: IndexKey,
+        id: NovaId,
+    },
 }
 
 fn document_key(definition: &IndexDefinition, document: &Document) -> Result<Option<IndexKey>> {
@@ -592,11 +676,8 @@ mod tests {
             vec![updated.id()]
         );
         reopened.drop_collection_indexes("students").unwrap();
-        assert!(reopened.definitions().is_empty());
-        assert!(IndexCatalog::open(&directory.0)
-            .unwrap()
-            .definitions()
-            .is_empty());
+        assert_eq!(reopened.definitions(), []);
+        assert_eq!(IndexCatalog::open(&directory.0).unwrap().definitions(), []);
     }
 
     #[test]
@@ -612,10 +693,12 @@ mod tests {
         catalog
             .create_index("by_tag", "items", vec!["tag".to_owned()], &[missing, null])
             .unwrap();
-        assert!(catalog
-            .lookup("by_tag", &IndexKey::String("x".to_owned()))
-            .unwrap()
-            .is_empty());
+        assert_eq!(
+            catalog
+                .lookup("by_tag", &IndexKey::String("x".to_owned()))
+                .unwrap(),
+            []
+        );
         assert!(matches!(
             catalog.insert_document("items", &bad),
             Err(NovaError::InvalidArgument(_))

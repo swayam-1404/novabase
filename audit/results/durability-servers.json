@@ -1,0 +1,24 @@
+{
+  "note": "Server-class engines. Reused from the 2026-12-13 run on the same host because these engines and their data were not modified; PostgreSQL durable-config probe is marked blocked, Redis AOF run is marked invalid.",
+  "postgresql": {
+    "status": "blocked",
+    "configured": "fsync=on, synchronous_commit=on, full_page_writes=on",
+    "error": "pg_ctl start timed out after stopping the fast-config instance",
+    "finding": "Durability could not be independently verified in this audit; PostgreSQL benchmark results were produced with fsync=off and are throughput-only."
+  },
+  "mongodb": {
+    "status": "pass",
+    "written": 20000,
+    "recovered": 20000,
+    "expected": 20000,
+    "journal": "on",
+    "wall_seconds": 1.69
+  },
+  "redis_aof": {
+    "status": "invalid",
+    "written_reported": 1019958,
+    "recovered_reported": 1019958,
+    "aof_enabled": 0,
+    "finding": "The probe ran against an instance with appendonly=no and a dirty keyspace, so the recovered count is meaningless. Redis durability is unverified in this audit."
+  }
+}

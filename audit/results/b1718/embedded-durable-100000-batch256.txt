@@ -1,0 +1,1 @@
+100000 documents, batch 256, 1.137 s, 87952 inserts/s, checkpoint 0.270 s, reopen 0.352 s, indexed read p50 0.00140 ms

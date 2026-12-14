@@ -1,0 +1,50 @@
+{
+  "generated": "2026-12-14",
+  "repository": "D:/workspace/novabase",
+  "head": "ae2507a9ae1cac53df44880e4bef972d5b647f65",
+  "worktree": "dirty: uncommitted persistent-database/server changes under test",
+  "nova_server_persistent": {
+    "engine": "nova-server (PersistentDatabase, snapshot-per-statement)",
+    "dataset_attempted": 1000,
+    "client_reported_load_failures": 237,
+    "documents_recovered_after_sigkill": 945,
+    "acknowledged_successes": 763,
+    "writes_applied_despite_error_response": 182,
+    "read_after_restart": "ok (score==42 query returned rows in 50 ms including CLI startup)",
+    "status": "data_survives_process_kill",
+    "finding": "At least 182 statements that returned an error to the client were nevertheless persisted: write outcome is ambiguous without idempotency keys."
+  },
+  "nova_server_persistent_midwrite_kill": {
+    "documents_before": 200,
+    "commits_printed_before_kill": 40,
+    "documents_recovered": 240,
+    "corruption": false,
+    "orphan_temp_file_bytes": 32768,
+    "status": "atomic_commit_no_torn_snapshot",
+    "finding": "Rename-based commit is crash-atomic, but the aborted temporary snapshot is never cleaned up."
+  },
+  "nova_storage_engine": {
+    "documents_written": 400,
+    "documents_recovered_after_process_exit": 400,
+    "fsync_on_insert": false,
+    "sync_only_on_shutdown": true,
+    "status": "survives_process_exit_via_os_cache",
+    "finding": "No fsync on insert; power-loss durability untested and not provided."
+  },
+  "nova_indexed_backend": {
+    "documents_written": 200,
+    "index_entries_after_restart": 1,
+    "data_documents_after_restart": 0,
+    "recreate_index_result": "error: already exists: index \"idx_score\"",
+    "status": "index_and_data_diverge",
+    "finding": "IndexedBackend cannot be used as a durable store: indexes persist, data does not, and the index cannot be rebuilt because it already exists."
+  },
+  "comparison_engines": {
+    "source": "2026-12-13 run on the same host (engines unchanged)",
+    "sqlite": {"status": "pass", "rows": 20000},
+    "postgresql": {"status": "blocked", "reason": "durable-config probe timed out"},
+    "mongodb": {"status": "pass", "rows": 20000},
+    "redis": {"status": "invalid", "reason": "AOF was not enabled (aof_enabled=0); recovered key count was polluted by pre-existing keys"},
+    "duckdb": {"status": "pass", "rows": 20000}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "dataset_documents_inserted": 1000000,
+  "final_document_count": 999995,
+  "note": "The 1M TCP benchmark deleted 5 documents (u999995..u999999) at the end of its run; updates keep the count unchanged.",
+  "wal_bytes_before_checkpoint": 147543189,
+  "restart_from_wal": {
+    "startup_seconds": 3.73,
+    "collections": 999995,
+    "score42": 10000,
+    "expected_score42": 10000,
+    "point_u500000": true,
+    "note": "No checkpoint pages existed; the whole log was replayed and all three indexes were rebuilt."
+  },
+  "checkpoint": {
+    "seconds": 6.59,
+    "wal_bytes_after": 16,
+    "checkpoint_pages_bytes": 151703552,
+    "files_after": ["database.checkpoint.pages", "database.lock", "database.wal"],
+    "temp_leftovers": 0
+  },
+  "restart_after_checkpoint": {
+    "startup_seconds": 4.36,
+    "collections": 999995,
+    "score42": 10000,
+    "expected_score42": 10000,
+    "point_u500000": true
+  },
+  "host": "Windows 11, GNU toolchain, release build",
+  "date": "2026-12-14"
+}

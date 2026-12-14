@@ -1,0 +1,81 @@
+{
+  "engine": "duckdb",
+  "size": 1000,
+  "mode": "fast",
+  "notes": [
+    "DuckDB is an embedded OLAP engine; single-row transactional CRUD is not its target workload.",
+    "Concurrency not measured: a single DuckDB connection serializes within the process."
+  ],
+  "expected": {
+    "score42": 10,
+    "age_range": 184,
+    "active": 334
+  },
+  "version": null,
+  "load": {
+    "seconds": 0.665
+  },
+  "index_build": {
+    "seconds": 0.018
+  },
+  "correctness": {
+    "rows": 1000,
+    "score42": 10,
+    "age_range": 184,
+    "active": 334
+  },
+  "disk_bytes": 1323008,
+  "point": {
+    "count": 100,
+    "p50_ms": 0.524,
+    "p95_ms": 0.813,
+    "p99_ms": 0.903,
+    "mean_ms": 0.559,
+    "errors": 0
+  },
+  "index_equality": {
+    "count": 100,
+    "p50_ms": 0.709,
+    "p95_ms": 1.085,
+    "p99_ms": 1.137,
+    "mean_ms": 0.762,
+    "errors": 0
+  },
+  "index_range": {
+    "count": 100,
+    "p50_ms": 0.759,
+    "p95_ms": 1.143,
+    "p99_ms": 1.192,
+    "mean_ms": 0.82,
+    "errors": 0
+  },
+  "scan": {
+    "count": 20,
+    "p50_ms": 0.444,
+    "p95_ms": 0.617,
+    "p99_ms": 0.648,
+    "mean_ms": 0.469,
+    "errors": 0
+  },
+  "update": {
+    "count": 50,
+    "p50_ms": 2.516,
+    "p95_ms": 2.834,
+    "p99_ms": 3.022,
+    "mean_ms": 2.522,
+    "errors": 0
+  },
+  "delete": {
+    "count": 50,
+    "p50_ms": 1.773,
+    "p95_ms": 2.108,
+    "p99_ms": 2.173,
+    "mean_ms": 1.579,
+    "errors": 0
+  },
+  "concurrency": null,
+  "status": "ok",
+  "wall_seconds": 1.363,
+  "rss_mb": 62.7,
+  "cpu_seconds": 1.36
+}

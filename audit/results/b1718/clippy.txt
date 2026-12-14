@@ -1,0 +1,6 @@
+    Checking nova-executor v0.1.0 (D:\workspace\novabase\crates\nova-executor)
+    Checking nova-server v0.1.0 (D:\workspace\novabase\crates\nova-server)
+    Checking nova-integration-tests v0.1.0 (D:\workspace\novabase\tests)
+    Checking nova-client v0.1.0 (D:\workspace\novabase\crates\nova-client)
+    Checking nova-cli v0.1.0 (D:\workspace\novabase\cli\nova-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.25s

@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use nova_core::document::Document;
@@ -22,6 +22,7 @@ struct Location {
 pub struct StorageEngine {
     pages: PageManager,
     locations: BTreeMap<NovaId, Location>,
+    capacity: BTreeSet<(usize, PageId)>,
 }
 
 impl StorageEngine {
@@ -34,9 +35,11 @@ impl StorageEngine {
     pub fn open(path: impl AsRef<Path>) -> Result<Self> {
         let mut pages = PageManager::open(path)?;
         let mut locations = BTreeMap::new();
+        let mut capacity = BTreeSet::new();
         for raw_id in 0..pages.page_count() {
             let page_id = PageId::new(raw_id);
             let page = pages.read(page_id)?;
+            capacity.insert((page.free_space(), page_id));
             for (slot, bytes) in page.records() {
                 let document = nova_nbf::decode(bytes)?;
                 let previous = locations.insert(
@@ -54,7 +57,11 @@ impl StorageEngine {
                 }
             }
         }
-        Ok(Self { pages, locations })
+        Ok(Self {
+            pages,
+            locations,
+            capacity,
+        })
     }
 
     /// Returns the number of stored documents.
@@ -94,35 +101,39 @@ impl StorageEngine {
             )));
         }
 
-        for raw_id in 0..self.pages.page_count() {
-            let page_id = PageId::new(raw_id);
-            let mut page = self.pages.read(page_id)?;
-            if encoded.len() <= page.free_space() {
-                let slot = page.insert(&encoded)?;
-                self.pages.write(&page)?;
-                self.locations.insert(
-                    id,
-                    Location {
-                        page: page_id,
-                        slot,
-                    },
-                );
-                return Ok(id);
-            }
-        }
-
-        let page_id = self.pages.allocate()?;
-        let mut page = self.pages.read(page_id)?;
+        let candidate = self
+            .capacity
+            .range((encoded.len(), PageId::new(0))..)
+            .next()
+            .copied();
+        let (mut page, append) = if let Some((_, page_id)) = candidate {
+            (self.pages.read(page_id)?, false)
+        } else {
+            (Page::new(PageId::new(self.pages.page_count())), true)
+        };
         let slot = page.insert(&encoded)?;
-        self.pages.write(&page)?;
+        if append {
+            self.pages.append(&page)?;
+        } else {
+            self.pages.write(&page)?;
+        }
+        if let Some(entry) = candidate {
+            self.capacity.remove(&entry);
+        }
+        self.capacity.insert((page.free_space(), page.id()));
         self.locations.insert(
             id,
             Location {
-                page: page_id,
+                page: page.id(),
                 slot,
             },
         );
         Ok(id)
+    }
+
+    /// Returns the identifiers in the page file in sorted order.
+    pub fn ids(&self) -> impl Iterator<Item = NovaId> + '_ {
+        self.locations.keys().copied()
     }
 
     /// Reads a document by id.

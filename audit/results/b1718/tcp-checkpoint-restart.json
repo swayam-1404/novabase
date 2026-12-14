@@ -1,0 +1,12 @@
+{
+  "wal_before_bytes": 147498261,
+  "wal_after_bytes": 16,
+  "checkpoint_command_seconds": 6.562,
+  "restart_seconds": 4.194,
+  "expected_after_five_deletes": 999995,
+  "collections": [
+    "bench\t999995",
+    ""
+  ],
+  "leftovers": 0
+}

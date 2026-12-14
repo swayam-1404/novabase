@@ -1,0 +1,13 @@
+db version v9.0.9
+Build Info: {
+    "version": "9.0.9",
+    "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d",
+    "modules": [],
+    "allocator": "tcmalloc-gperf",
+    "javascriptEngine": "mozjs-wasm",
+    "environment": {
+        "distmod": "windows",
+        "distarch": "amd64",
+        "target_arch": "amd64"
+    }
+}

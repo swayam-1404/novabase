@@ -1,0 +1,92 @@
+{
+  "engine": "redis",
+  "size": 1000000,
+  "mode": "fast",
+  "notes": [
+    "Redis has no native secondary indexes or query language; ZSETs were maintained manually as an index.",
+    "Full-scan aggregate is unsupported by Redis; no equivalent query was run."
+  ],
+  "expected": {
+    "score42": 10000,
+    "age_range": 183334,
+    "active": 333334
+  },
+  "version": null,
+  "load": {
+    "seconds": 49.78
+  },
+  "index_build": {
+    "seconds": 0.0,
+    "notes": "manual ZSET indexes maintained during load"
+  },
+  "correctness": {
+    "rows": 1000000,
+    "score42": 10000,
+    "age_range": 183334,
+    "active": null
+  },
+  "mem_mb": 401.1,
+  "disk_bytes": 0,
+  "point": {
+    "count": 100,
+    "p50_ms": 0.111,
+    "p95_ms": 0.174,
+    "p99_ms": 0.241,
+    "mean_ms": 0.121,
+    "errors": 0
+  },
+  "index_equality": {
+    "count": 100,
+    "p50_ms": 0.756,
+    "p95_ms": 1.548,
+    "p99_ms": 1.995,
+    "mean_ms": 0.911,
+    "errors": 0
+  },
+  "index_range": {
+    "count": 100,
+    "p50_ms": 1.319,
+    "p95_ms": 1.785,
+    "p99_ms": 2.022,
+    "mean_ms": 1.275,
+    "errors": 0
+  },
+  "scan": null,
+  "update": {
+    "count": 50,
+    "p50_ms": 0.51,
+    "p95_ms": 0.597,
+    "p99_ms": 0.916,
+    "mean_ms": 0.533,
+    "errors": 0
+  },
+  "delete": {
+    "count": 50,
+    "p50_ms": 0.466,
+    "p95_ms": 0.814,
+    "p99_ms": 0.977,
+    "mean_ms": 0.494,
+    "errors": 0
+  },
+  "concurrency": [
+    {
+      "threads": 1,
+      "qps": 5477.6,
+      "errors": 0
+    },
+    {
+      "threads": 4,
+      "qps": 6845.9,
+      "errors": 0
+    },
+    {
+      "threads": 8,
+      "qps": 7537.8,
+      "errors": 0
+    }
+  ],
+  "status": "ok",
+  "wall_seconds": 57.159,
+  "rss_mb": 436.5,
+  "cpu_seconds": 28.36
+}
